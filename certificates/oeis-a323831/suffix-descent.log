@@ -1,0 +1,15 @@
+d 1 screened 10 eliminated 0 remain 10 direct 9 max-time 0
+d 2 screened 90 eliminated 27 remain 63 direct 81 max-time 0
+d 3 screened 567 eliminated 197 remain 370 direct 512 max-time 42
+d 4 screened 3330 eliminated 1475 remain 1855 direct 2998 max-time 60
+d 5 screened 16695 eliminated 8218 remain 8477 direct 15033 max-time 52
+d 6 screened 76293 eliminated 44203 remain 32090 direct 68673 max-time 44
+d 7 screened 288810 eliminated 182045 remain 106765 direct 259995 max-time 45
+d 8 screened 960885 eliminated 674685 remain 286200 direct 864871 max-time 41
+d 9 screened 2575800 eliminated 1924571 remain 651229 direct 2318501 max-time 39
+d 10 screened 5861061 eliminated 4684811 remain 1176250 direct 5275589 max-time 38
+d 11 screened 10586250 eliminated 8728767 remain 1857483 direct 9528851 max-time 38
+d 12 screened 16717347 eliminated 14220002 remain 2497345 direct 15047993 max-time 37
+d 13 screened 22476105 eliminated 19633822 remain 2842283 direct 20231195 max-time 37
+d 14 screened 25580547 eliminated 22939648 remain 2640899 direct 23025449 max-time 38
+d 15 screened 0 eliminated 0 remain 0 direct 21394253 max-time 38
