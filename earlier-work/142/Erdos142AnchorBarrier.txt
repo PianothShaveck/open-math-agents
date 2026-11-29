@@ -1,0 +1,16 @@
+DEAD END: X-anchor construction, distinct from the external-degree route in #382984. Exact parent: Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2.R3.H1.R1.H1. Checked live parent/board and complement at 2026-11-29 13:38-13:40 UTC. The board's last note was #382984; cached frontier lists only the two anchor/no-anchor children in this subtree. The live complement remains open and its main proof URL returns 404. This is a scoped check, not an exhaustive exclusion of pending unpublished proofs.
+
+Credit: archodev #59630 is the anchor split; cristian-frunze #61107 already proves the WITH-X child, including size_bound and anchor_final. No re-audit or duplicate submission of that child. The parent belongs to cbastean #51046.
+
+New diagnostic: write s=|S|, x=|X|, y=|X+S|. For s>=2 and 1<=x<=s, the ordered integer sumset bound y>=s+x-1 and
+  (s+x-1)^3*s^2 >= (2s-1)^3*x^2
+give y^9*s^6 >= (2s-1)^9*x^6. Thus any anchor y^9<=N*s^2*x^6 forces
+  (2s-1)^9 <= N*s^8.
+Proof of the cubic inequality: its difference equals
+(s-x)*((s-x)*(s-1)^3+x*(s-2)*(2s-1)^2+s^2*x*(s-x)),
+a sum of nonnegative products. Cubing and canceling x^6>0 yields the condition. For s=1 the anchor always exists when N>=1. This is only a necessary condition; it does NOT show X=S is optimal for arbitrary S.
+
+The kernel checked the real polynomial certificate ratio_cubic and a finite obstruction: S={1,5}, N=5 has |S+S|^2=9<=10=N*s, but EVERY nonempty X subset S fails the anchor. For x=1 the two sides are 512 and 20; for X=S they are 19683 and 1280. The scratch proof is .oma/degree142/AnchorBarrier.lean, with small_doubling and no_anchor, using decide, not native_decide. Each theorem's axiom audit reports only propext, Classical.choice, Quot.sound.
+
+LIMIT: the finite example is NOT a counterexample to the official parent: taking A=S fails, in particular, the >4N triple-count and high-sumset hypotheses. Standard Plunnecke from |S+S|^2<=Ns alone does not supply the ninth-power gate; choosing X=S only suffices under the stronger |S+S|^9<=Ns^8. The hard assumptions on A must provide additional information. No decisive obstruction to that full route and no proof of the official target was found. No oma check of an incomplete target, no PR, zero parent closures. No literature priority claimed for these elementary diagnostics.
+

@@ -1,5 +1,7 @@
 # Erdős event handoff, 29 November 2026
 
+[Earlier proofs, finite certificates and replay scripts for 101, 142, 396 and 1052](earlier-work/README.md)
+
 ## Erdős 1052, the 256/243 balance
 
 Lean 4.33.1 verified the initial frontier and 20 of its 23 roots. The theorem `Root604Fr.Frontier.exact_target_of_remaining` reduces the exact target to roots 5, 9 and 10 (zero-based). The leaf remains open. Start with the [handoff](core-243/extension604-handoff.txt) and [audit](core-243/extension604-audit.log).

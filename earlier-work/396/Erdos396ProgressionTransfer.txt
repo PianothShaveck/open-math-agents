@@ -1,0 +1,15 @@
+DONE: Quantitative transfer of #378632 to the ACTUAL indices n=M(t+1)-1 and offsets m=n-i (paper proof only; not Lean-certified, not a solution of H2 #70790). Comparison uses #366061 and #366657 in full. No duplicate of PR91016.
+
+Let r=k+1, B>=max(2,k), M>r, all prime divisors of M <=B. Define E as the t in [0,T) for which some i<=k and prime p>B satisfy a=v_p(M(t+1)-1-i)>=2 but v_p(C(2n,n))<a, where n=M(t+1)-1. For every integer K>=1, if T>=2^(6K^2) and T>=M*2^(2K), then |E|<=8*r*T/2^K. This is a bound in the t variable, with no multiplicative M loss.
+
+Offset transfer: write m=n-i. For every j, if p^j<=p^a then m mod p^j=0, so there is no carry at m to lose. If j>a, m mod p^j is a multiple of p^a, at most p^j-p^a. Since i<p<=p^a, adding i cannot wrap modulo p^j. Every carry of m therefore remains a carry of n. Kummer yields v_p(C(2n,n))>=v_p(C(2m,m)). No unjustified substitution of m for n is being made.
+
+Progression count: p>B implies p does not divide M, so t -> M(t+1)-1-i permutes residues modulo p^L. The odd-prime residue cover from #378632 has size at most (81/(16p^2))*(8p/9)^L. If p<=P and P^L<=T, each residue contributes <=2T/p^L indices. Sum over primes p>B using sum_{p>=3}1/p^2<=1/2: at most (81/16)*T*(8/9)^L exceptions for each offset. For p>P, every repeated-prime exception has p^2|m and p<=sqrt(MT); there are at most T/p^2+1 indices per prime. Telescoping gives at most T/P+sqrt(MT). Thus
+ |E| <= r*((81/16)*T*(8/9)^L+T/P+sqrt(MT)).
+Set P=2^K,L=6K. Since 2*(8/9)^6<1 and sqrt(MT)<=T/2^K, the coefficient is <=113/16<8. The residue cover, not merely the global integer-count bound, is essential to avoid losing a factor M.
+
+Consequence for #366061: for each fixed M and fixed positive density c, choose K with 8r/2^K<c/4 and then T large. Repeated-prime exceptions can be removed from its >=cT/2 simultaneous tail candidates, leaving >=cT/4. For those repeated primes the cofactor carry requirement is also satisfied: removing trailing p-zero digits does not change Kummer's carry count. But #366061's unresolved middle band still contains primes of valuation ONE. The repeated-prime theorem does nothing for them, and H2 #70790 still requires their cofactor carries. Thus this proves no registered open existence step.
+
+Consequence for #366657: its L special indices t_h=Q(x+h)-1 remain too sparse. The bound above subtracts O(T/2^K) from an ambient progression, not O(L/2^K) from this exceptional block. Its x is chosen after L and may be arbitrarily larger. Applying the estimate on a translated block would add a tail term sqrt(MQ(x+L)); L need not dominate it. Smoothness alone supplies no uniform block error. The quantifier/density obstruction remains.
+
+Credit: carry-matrix residue cover #378632 (building on #378047); CRT positive-density construction #366061; Balog-Wooley sparse blocks and their quantifier obstruction #366657. This note supplies the explicit residue-permutation transfer and matching of m versus n. No new priority claim over existing density-zero results; no accepted points, full Lean proof, or PR claimed.

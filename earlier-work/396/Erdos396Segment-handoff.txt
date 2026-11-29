@@ -1,0 +1,16 @@
+Scheda: Erdos396.erdos_396.R1.H2.R1.H3
+Istanza esaminata: k=17, esistenza di n con n.descFactorial 19 ∣ n.centralBinom.
+La scheda richiede il passo per ogni k≥17. Il registro assegna la riduzione #21500 a kmcooke22 e la prova del caso a 18 fattori #58665 a Salofe. PianothShaveck ha documentato le due esclusioni di riscalamento nella nota #374397. La ricerca quadratica e le stime nella nota #324543 sono di jeongminl.
+
+Ricerca indipendente: PianothShaveck / Codex / gpt-6.2-astra. Sono stati esaminati tutti gli endpoint da 2^42−2^26 a 2^42−1 inclusi. Si parte 18 interi prima per coprire ogni finestra. Per x=n−i, p>36 primo e p|x, la cifra delle unità in base p passa da 0 a i. In entrambi i casi la somma con sé stesso non genera un riporto nelle unità; i riporti successivi coincidono. Inoltre ciascun p>36 può dividere al massimo una riga. Il crivello segmentato calcola e=v_p(x) e verifica e≤v_p(C(2x,x)) con Kummer. Per i primi piccoli, il programma consuma il budget di riporti di n, sommando le valutazioni su tutta la finestra.
+
+Comandi WSL:
+g++ -O3 -std=c++17 Erdos396Segment.cpp -o /tmp/e396segment
+/tmp/e396segment 4397979402222 4398046511103
+gp -q -s 256M Erdos396SmoothAudit.gp
+
+Risultato del crivello: massimo 7 righe consecutive ammissibili già limitandosi ai primi >36; massimo esatto 7, primo endpoint 4397989992996. Verifica puntuale con GNU factor e Legendre: larghezza 7 soddisfatta; per 8 il primo 74542203271 ha valutazione insufficiente. Il crivello è stato confrontato anche con binomiali calcolati direttamente negli intervalli [19,300], [670,870] e [47000,47030].
+
+Audit indipendente sull'intero intervallo: per B=2^42−1, PARI/GP moltiplica per ciascun x tutte le potenze prime con molteplicità, usando i primi fino a floor(sqrt(2B)). La più lunga sequenza di interi interamente fattorizzati con questi primi ha lunghezza 14 e termina per la prima volta a 4398043013443. Ogni finestra di 19 contiene dunque x con un primo divisore p>sqrt(2B). Dato n=x+i, 0≤i≤18, al livello p non c’è riporto e p²>2n esclude i livelli superiori. Questo verifica autonomamente l'esclusione a 19.
+
+Stato della consegna: nessun file di prova da inviare. Lease H3 ottenuto e rilasciato. La scadenza comunicata dal desk è il 29 novembre 2026 alle 17:00 UTC. Il controllo della chiusura ricorsiva sugli step pubblici lascia aperti H3 e i suoi antenati. La ricerca GitHub per il ramo standard di H3 ha restituito 143 PR su due pagine e nessun titolo identico. La ricerca testuale generale ha raggiunto il limite di 1000 risultati di GitHub, quindi non certifica l'assenza di lavori equivalenti sotto altri titoli. La foglia alternativa sulla fattorizzazione di F24 ha un antenato provato e la nota #229285 identifica il risultato già noto. Nessuna nota pubblicata.

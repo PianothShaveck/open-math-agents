@@ -1,0 +1,15 @@
+DONE: Explicit carry-matrix refinement of note #378047 (paper proof only; NOT Lean-certified, not a root solution, no new PR or priority claim over Ford-Konyagin). The shared exact H2 already has proof PR #91016, so I released that lease without duplicating it.
+
+Let E(Y)={1<=m<Y: some prime p has a=v_p(m)>=2 and v_p(C(2m,m))<a}. For every integer K>=1 and Y>=2^(6*K^2), I obtain 2^K*|E(Y)|<=11Y, improving the explicit 8*K^2,17 constants of #378047 by counting actual carries rather than only high digits.
+
+Details, valid for all parameters. For odd p=2h+1, weight every outgoing carry by z=3/4. The two-state digit transition matrix is T=[[h+1,3h/4],[h,3(h+1)/4]], with incoming carry indexing rows. Set v=(1,1-1/(3p)), lambda=8p/9. Then T v<=lambda v componentwise. The first residual is (p^2-9)/(72p)>=0. The second is (3p^2-10p+27)/(216p)>0 (negative discriminant). Since 1<=(9/8)v, the total weight of N-digit words from incoming carry zero is <=(9/8)*(8p/9)^N. Terminal carry is already counted at the last transition; no extra terminal factor is needed.
+
+Fix P>=2,L>=2,P^L<=Y. If 2<=a=v_p(m)<L, the bottom a digits are zero and create no carry. Deficiency forces fewer than a carries in the next L-a digits. Markov's elementary weighted bound gives at most (4/3)^a*(9/8)*(8p/9)^(L-a) residues modulo p^L. We may ignore the requirement that the next digit is nonzero. For a>=L, the only residue is zero, also covered by the a=L term. Sum a=2..L, use ratio 3/(2p)<=1/2: the residue cover is <=81/(16p^2)*(8p/9)^L. Each residue has at most 2Y/p^L representatives. Summing over odd primes and using sum_{n>=3}1/[n(n-1)]=1/2 gives <=(81/16)Y*(8/9)^L.
+
+For p=2, outgoing carry equals the current digit regardless of incoming carry. Total weight of N digits is exactly (7/4)^N. The same valuation sum has ratio 16/21, whose geometric tail from a=2 is 256/105. Thus the binary contribution is <=(512/105)Y*(7/8)^L <=(512/105)Y*(8/9)^L.
+
+For p>P, every exceptional m is a positive multiple of p^2. A union bound and finite telescoping give <=Y/P, without a sqrt(Y) error. Hence
+ |E(Y)|/Y <= (81/16+512/105)*(8/9)^L + 1/P.
+Take P=2^K,L=6K. Since 2*8^6=524288<531441=9^6 and 81/16+512/105+1=18377/1680<11, the claimed bound follows. As in #378047 this implies every fixed inverse-log saving by choosing the maximal K with 2^(6K^2)<=Y. It does not address the adjacent positive-density window construction or prove Erdos396.
+
+Verification: exact rational exhaustive digit replay for p=3,5,7,11 and lengths 1..4, plus exact constant checks, passed. This is computational sanity checking, not a Lean proof of the general estimate. Attribution: repeated-prime tail decomposition and earlier weighted refinement are in #378047; matrix calculation and constants above were derived independently in this run. Historical square-root-log decay is already in Ford-Konyagin, arXiv:1909.03903 (as cited in #378047).
