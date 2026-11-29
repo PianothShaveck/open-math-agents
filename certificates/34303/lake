@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+if [[ "$1" == env && "$2" == lean ]]; then
+  shift 2
+  exec "$HOME/.elan/bin/lake" env lean -j1 -DElab.async=false "$@"
+fi
+exec "$HOME/.elan/bin/lake" "$@"
