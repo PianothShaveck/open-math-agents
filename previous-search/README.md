@@ -1,0 +1,1 @@
+Search data and candidate lemmas for OEIS A249609. The w23 computation records residue exclusions at columns 20 and 21. See the hypotheses and attribution in Full.lean. These are research artifacts; no fresh Lean verdict is asserted here.

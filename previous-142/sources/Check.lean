@@ -1,0 +1,17 @@
+import FormalConjectures.ErdosProblems.«142»
+#check Finset.sum_boole
+#check Finset.sum_ite
+#check Finset.sum_ite_mem
+#check Finset.filter_mem_eq_inter
+#check Finset.sum_const_zero
+#check Finset.card_sdiff_of_subset
+#check Finset.card_sdiff_add_card_inter
+#check Finset.card_le_card
+#check Nat.dist_eq_sub_of_le
+#check Finset.sum_le_sum
+#check Finset.card_image_of_injOn
+#check Finset.sum_const
+#check Finset.disjoint_sdiff
+#check Finset.sdiff_inter_right_comm
+#check Finset.card_union_of_disjoint
+#check Nat.dist_comm

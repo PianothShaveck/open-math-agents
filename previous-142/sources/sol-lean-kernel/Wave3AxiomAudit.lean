@@ -1,0 +1,42 @@
+module
+
+import Wave3LargerBounds
+import Wave3Symmetry
+import Wave3R35Certificate
+import Wave3R40Certificate
+import Wave3R53TailCertificate
+import Wave3R55TailCertificate
+import Wave3R53TailCertificatePart1
+import Wave3R53TailCertificatePart2
+import Wave3R53TailCertificatePart3
+import Wave3R55TailCertificatePart1
+import Wave3R55TailCertificatePart2
+import Wave3R55TailCertificatePart3
+import Wave3R55TailCertificatePart4
+import Wave3R55TailCertificatePart5
+import Wave3R55TailCertificatePart6
+
+#print axioms Erdos142Kernel.Wave3R35Certificate.firstPart
+#print axioms Erdos142Kernel.Wave3R35Certificate.unsat
+#print axioms Erdos142Kernel.Wave3R40Certificate.firstPart
+#print axioms Erdos142Kernel.Wave3R40Certificate.unsat
+#print axioms Erdos142Kernel.Wave3R53TailCertificate.through3064
+#print axioms Erdos142Kernel.Wave3R53TailCertificate.through4764
+#print axioms Erdos142Kernel.Wave3R53TailCertificate.through6431
+#print axioms Erdos142Kernel.Wave3R55TailCertificate.through3174
+#print axioms Erdos142Kernel.Wave3R55TailCertificate.through4874
+#print axioms Erdos142Kernel.Wave3R55TailCertificate.through6574
+#print axioms Erdos142Kernel.Wave3R55TailCertificate.through8274
+#print axioms Erdos142Kernel.Wave3R55TailCertificate.through9974
+#print axioms Erdos142Kernel.Wave3R55TailCertificate.through10439
+#print axioms Erdos142Kernel.Wave3R53TailCertificate.unsat
+#print axioms Erdos142Kernel.Wave3R55TailCertificate.unsat
+#print axioms Erdos142Kernel.r5_5_le_4
+#print axioms Erdos142Kernel.r5_35_le_24
+#print axioms Erdos142Kernel.r5_40_le_28
+#print axioms Erdos142Kernel.r5_53_le_35
+#print axioms Erdos142Kernel.asymPairs_card_eq_zero_of_reflection
+#print axioms Erdos142Kernel.symmetric_mid0_card_even
+#print axioms Erdos142Kernel.symmetric_117_card_ne_69
+#print axioms Erdos142Kernel.r5_55_le_36
+#print axioms Erdos142Kernel.r5_60_le_40
