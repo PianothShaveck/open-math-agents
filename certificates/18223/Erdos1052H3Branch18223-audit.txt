@@ -1,0 +1,57 @@
+#78946 H3, branch 18223 | n, 2026-11-29
+
+Lean replay, using the original merged module:
+  Erdos1052H3Exponent512.lean
+  OMA.H3Exponent17.exponent_dvd_512  : 512 divides the exponent of 17.
+  OMA.H3Exponent17.shift_budget      : every subset consumes at most the full 17-adic exponent.
+Both declarations passed kernel replay with propext, Classical.choice and Quot.sound.
+There is no proof of the uniform H3 bound in this file.
+
+Exact arithmetic audit (Python 3, standard library; --gp also requires PARI/GP):
+  python3 Erdos1052H3Branch18223Replay.py --gp
+  gp -fq < Erdos1052H3Branch18223-audit.gp
+
+The 67-prime prefix consumes 200 units of 17. Its last exponent with
+W*(1+17^-e) >= 2 is 32. The original hypothesis raises the minimum exponent
+to 256, and the Lean lemma raises it to 512. With e fixed at 512 the
+remaining budget is 312; this upper bound on additional expenditure is
+conditional on fixing e. Every inclusion increases or preserves the
+consumed valuation, and every exclusion preserves it.
+
+Erdos1052H3Branch18223Cover.py gives the saturation-safe coverage rule,
+including the parent assignment for candidates with multiple ordinary
+factors and the charge for the unrestricted tail. For the 67-prime prefix
+there are just 19 possible new primes in eight dyadic windows. Multiplying
+all 19 weights and charging one extra open to each makes the rational upper
+bound smaller than 2 by more than 4.56e-41. This closes that entire prefix.
+
+Saved frontier files cut7 and cut8 carry X, the window lower endpoint N,
+and all exclusions at or above N. The root field is the original ordinal
+among the 336 terminal states at the first numerical cutoff, before
+applying coverage. Below N the state already excludes every prime outside X.
+From the 13 surviving roots only, 3270 states reach the second cutoff;
+3015 close in eight windows, another 36 in twenty. The remaining 219
+account for every survivor previously seen in the full second-cut audit.
+The per-root descendant counts are printed by the replay.
+
+The witnesses file contains one compatible selection from an additional
+32 windows for each of the 13 roots and each of the 219 second-cut states.
+The independent replay reconstructs the ordinary capacities directly from
+p+1, checks consumed valuation at fixed e=512, and tests both terminal
+inequalities with exact rationals. All 569 distinct primes pass PARI isprime.
+At the second cut the consumed valuations range from 23 to 88. Even with
+both core factors set to 1, the standard remaining tail permits 2 at each
+of these endpoints. Consequently increasing the exponent lower bound alone
+does not remove these endpoints. These are necessary-condition witnesses,
+not unitary perfect numbers, and do not establish infinite survival.
+
+To regenerate frontier records, write results to two chosen temporary paths:
+  python3 Erdos1052H3Branch18223Frontiers.py 10000000 cut7.json
+  python3 Erdos1052H3Branch18223Frontiers.py 100000000 cut8.json --resume cut7.json
+The conditional search and the saved witness replay are independent.
+Cohort checks and the 67-prime coverage calculation are rational audits;
+they have not been replayed as Lean theorems.
+
+Credits: @sarrazola (#78946), @aroth01, @cristian-frunze and
+@ChristFollower873461 (#60813), @PianothShaveck (#100752, #101380);
+the concrete Lucas proof follows @adammcarter's implementation pattern.
