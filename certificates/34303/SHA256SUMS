@@ -1,3 +1,5 @@
 5ecc0bf432acf53afedebf90f46ae1c77cf62b423c123e06562d2a1752bcf269  proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.lean
 e586fd4a4f7eedba1a4e9a17ef67638d9285dd23f9f6a614f506302d017b73ec  certificates/34303/audit.py
 5dd6e1371ef19f6291e62ead114ecff87c9a9ef9853a69501919934b51f8ade0  certificates/34303/verdict.json
+22c7a2caab01f29f5c5f65b1f52fbd35c62d18feba08ca7e88e00d31c6f695c5  certificates/34303/Bound34303.lean
+ea646bb6ad2a24e51f01a27992bebe038107f48ec50eaf308570892cd33baffb  certificates/34303/Small34303.lean

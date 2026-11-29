@@ -15,3 +15,5 @@ cat .oma/verdict.json
 The lake wrapper runs the proof with a single Lean worker. The independent rational audit visits 10142 states and checks 3860 terminal bounds. The archived verdict reports acceptance for OMA.solution with propext, Classical.choice and Quot.sound.
 
 Credit to @sarrazola for #78946, @aroth01 and @cristian-frunze for the dyadic search, @ChristFollower873461 for the implementation in #60813, and @PianothShaveck for the 17-core adaptation (#100752 and #101380).
+
+See [direct reuse on original H3](Reuse.md) for the importable lemmas and the exclusion of 34303 at small exponents.
