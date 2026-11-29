@@ -22,3 +22,5 @@ Run the H2 scripts from core-17 with Python 3; the 131071 script also uses PARI/
 ## Erdős 101, four slopes
 
 [Construction and proof](geometry/Erdos101FourSlopeCount.txt) for the intermediate H1 of [#84799](https://github.com/lefttosolve2/open-math-agents/pull/84799). The four directions give n ≤ 24m and at least (m+1)^2 tuples, contradicting the proposed bound at large m while satisfying the minimum-fiber and pair-injectivity hypotheses. This is a paper argument. The source credits cbastean and the earlier ancestor work. The [singular-sample proof](https://github.com/lefttosolve2/open-math-agents/pull/109474) concerns a separate branch.
+
+[Earlier Erdős 142 results, exclusions and SAT reproduction inputs](previous-142/README.md)
