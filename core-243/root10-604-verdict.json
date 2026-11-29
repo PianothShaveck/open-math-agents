@@ -1,0 +1,259 @@
+{
+  "utc": "2026-11-29T16:58:01.545671+00:00",
+  "root_index_zero_based": 10,
+  "kernel_root10_dead": false,
+  "wide_cutoff": "22300745198530623141535718272648361505980416",
+  "strict_stock_cutoff": "1152921504606846976",
+  "state": [
+    44,
+    87,
+    3,
+    16,
+    227082240,
+    126761635,
+    [
+      43,
+      31,
+      19,
+      13
+    ],
+    [
+      61,
+      47,
+      71,
+      53
+    ]
+  ],
+  "root_chunk": 4513,
+  "chunks": 4514,
+  "child_edges": 4513,
+  "high_entries": 34,
+  "high_entry_nodes": 2802,
+  "all_high_kernel_accepted": true,
+  "root47_only_conditional_accepted": false,
+  "ordinary_wide_chunks_accepted": [
+    0,
+    1,
+    2,
+    3,
+    4476,
+    4477,
+    4478,
+    4479,
+    4480,
+    4481
+  ],
+  "graph_sha256": "af64e61e5cbd7f1c962da19f9cc44a7a425c1adfe776b8afdcf9ac0d1568aa87",
+  "cap_data_sha256": "f2403fac78ddb818116a01f785725a810197e03ccebad8fbe23d088f9a1ab908",
+  "native_verification": {
+    "chunks": 4514,
+    "edges": 4513,
+    "tree_nodes": 15554309,
+    "above_cap": 1595,
+    "max_active_hi": 402876962439806439128513,
+    "low_cuts_changed_by_initial_m": 0
+  },
+  "stock_sources_sha256": "a1757520f7695821ddd1f1c9c3d52feb2f49b3455ea8c4c18ff1f4d57eb3bc1c",
+  "stock_source_modules": 4514,
+  "shared_lean_replay_suspended_utc": "2026-11-29T16:56:18Z",
+  "stock_native_offset_zero": "VERIFIED STOCK offset 0 with 34 kernel cap oracles, chunks 4514 links 4513 expanded tree nodes 15551541 above cap 0 max active hi 1152918205535076353 m0 divergent low cuts 0",
+  "dependencies": {
+    "root0-batches/Root604Base.olean": {
+      "bytes": 3635776,
+      "sha256": "b2c07e5a866bb7d042ffa7cad8519ce5c99cf3a5fb17af371352f9b96b6cfb8d"
+    },
+    "extension/PrefixBase.olean": {
+      "bytes": 459656,
+      "sha256": "b7ac4dfab9bde88d1778bf2433de083e8dbfee9b850d256d055e15a42c31a159"
+    }
+  },
+  "accepted_modules": {
+    "Alt4476": {
+      "source": "de5145c78b20c71c296ed96fc74d7bb8496bd4f37adbc459a9a87886233f6a29",
+      "olean": "140850cc534cae5ef13971f47b58802d3dca422ee32eceb6dacd2fd09e56c298",
+      "log": "a8603c29683ea14a7861bcf609a7557620c6da3655c359f8acc488bab30cbe2f",
+      "printed": [
+        "Root604Fr.Wide10.Cert.d4477"
+      ]
+    },
+    "Alt4478": {
+      "source": "eb4142959a113a8aeb95b05aac31dfaadaec98ac18da51fa06b8348174420814",
+      "olean": "4e3bca1a2447a6d3563fbde93379559472436a09ed19e30748fa99c760775fcc",
+      "log": "268b2af55f2a8c16219171d8a895ef5d4905d5218e8d7225af836004e5dcdf92",
+      "printed": [
+        "Root604Fr.Wide10.Cert.d4479"
+      ]
+    },
+    "Alt4480": {
+      "source": "662b3806e0d4e8146b4f5274ac04c079cb773e3d4b76bb814360c37c1bc2ee83",
+      "olean": "224168a50b5ac6eba8aed84f73db6c74d074e2bad931b3140a40690e9d34cce8",
+      "log": "964d7fc1813977469268e24e92a19d0004289a5d2456ad77acaf835974e84905",
+      "printed": [
+        "Root604Fr.Wide10.Cert.d4481"
+      ]
+    },
+    "HighFirst": {
+      "source": "50a59f7b5689940afecb4a30e5edb99fbbeb974112e80fb578e03869db096195",
+      "olean": "814bfbad805b3f9378cba55f1e08618d13adcafb89d994ca97635411e01028a2",
+      "log": "9fe985216dd366c39ddc255e6b53a2d131ea7277f508319ababe990aa681564f",
+      "printed": [
+        "Root604Fr.Wide10.Cert.stock125",
+        "Root604Fr.Wide10.Cert.stock126",
+        "Root604Fr.Wide10.Cert.stock127",
+        "Root604Fr.Wide10.Cert.stock128",
+        "Root604Fr.Wide10.Cert.stock129",
+        "Root604Fr.Wide10.Cert.stock130",
+        "Root604Fr.Wide10.Cert.stock131",
+        "Root604Fr.Wide10.Cert.stock132",
+        "Root604Fr.Wide10.Cert.stock133"
+      ]
+    },
+    "HighFrom23": {
+      "source": "843c27352b63273e1157bf83754391be5bc5440eb94bf95d65e95177f901a5a0",
+      "olean": "6c7e6ce37d680ae063177a6a51979e757dc26db9e92ba11a03be6310c513b03f",
+      "log": "0b045eaacad3354ac5f2efa7b42622658764d668393307a0aff1efff81302195",
+      "printed": [
+        "Root604Fr.Wide10.Cert.stock3664",
+        "Root604Fr.Wide10.Cert.stock3714",
+        "Root604Fr.Wide10.Cert.stock3715",
+        "Root604Fr.Wide10.Cert.stock3716",
+        "Root604Fr.Wide10.Cert.stock3717",
+        "Root604Fr.Wide10.Cert.stock3718",
+        "Root604Fr.Wide10.Cert.stock3819",
+        "Root604Fr.Wide10.Cert.stock3820",
+        "Root604Fr.Wide10.Cert.stock3821",
+        "Root604Fr.Wide10.Cert.stock3822",
+        "Root604Fr.Wide10.Cert.stock3823"
+      ]
+    },
+    "HighFrom9": {
+      "source": "dce5c46a75f160ec3114fdbb67f6ca9e2e8a29924721ad6ba6328f0b8d0b3d83",
+      "olean": "fe6c0c10b8b7f1eea9e48a7582869cdcc7f657be393e95e13027fc2cc6c4a4be",
+      "log": "f6fddfbdfba72ac98258871172601fc39906c826415c8f292324e323b50252a4",
+      "printed": [
+        "Root604Fr.Wide10.Cert.stock1222",
+        "Root604Fr.Wide10.Cert.stock1223",
+        "Root604Fr.Wide10.Cert.stock1224",
+        "Root604Fr.Wide10.Cert.stock1225",
+        "Root604Fr.Wide10.Cert.stock1226",
+        "Root604Fr.Wide10.Cert.stock1227",
+        "Root604Fr.Wide10.Cert.stock1603",
+        "Root604Fr.Wide10.Cert.stock2279",
+        "Root604Fr.Wide10.Cert.stock2867",
+        "Root604Fr.Wide10.Cert.stock2868",
+        "Root604Fr.Wide10.Cert.stock2869",
+        "Root604Fr.Wide10.Cert.stock2870",
+        "Root604Fr.Wide10.Cert.stock2871",
+        "Root604Fr.Wide10.Cert.stock2872"
+      ]
+    },
+    "HighLedger": {
+      "source": "8802215c07c43c8ce5af82f11b820a717c3d615621fe851ea0bc43591350fef4",
+      "olean": "9b3add1739e5b3879492e4333f5be6a6be46d05ff4a8fd5f3072091a37616c24",
+      "log": "8b9d76db14865270f8af2b7b0a8b74a3074693e77dcc4d776400e14b91c7287f",
+      "printed": [
+        "Root604Fr.Wide10.StockZero.stock1222",
+        "Root604Fr.Wide10.StockZero.stock1223",
+        "Root604Fr.Wide10.StockZero.stock1224",
+        "Root604Fr.Wide10.StockZero.stock1225",
+        "Root604Fr.Wide10.StockZero.stock1226",
+        "Root604Fr.Wide10.StockZero.stock1227",
+        "Root604Fr.Wide10.StockZero.stock1603",
+        "Root604Fr.Wide10.StockZero.stock2279",
+        "Root604Fr.Wide10.StockZero.stock2867",
+        "Root604Fr.Wide10.StockZero.stock2868",
+        "Root604Fr.Wide10.StockZero.stock2869",
+        "Root604Fr.Wide10.StockZero.stock2870",
+        "Root604Fr.Wide10.StockZero.stock2871",
+        "Root604Fr.Wide10.StockZero.stock2872",
+        "Root604Fr.Wide10.StockZero.stock3664",
+        "Root604Fr.Wide10.StockZero.stock3714",
+        "Root604Fr.Wide10.StockZero.stock3715",
+        "Root604Fr.Wide10.StockZero.stock3716",
+        "Root604Fr.Wide10.StockZero.stock3717",
+        "Root604Fr.Wide10.StockZero.stock3718",
+        "Root604Fr.Wide10.StockZero.stock3819",
+        "Root604Fr.Wide10.StockZero.stock3820",
+        "Root604Fr.Wide10.StockZero.stock3821",
+        "Root604Fr.Wide10.StockZero.stock3822",
+        "Root604Fr.Wide10.StockZero.stock3823",
+        "Root604Fr.Frontier.Root10.all_high_dead"
+      ]
+    },
+    "HighStock": {
+      "source": "6c86e811956d98e81d6efbda439549b0d17b009abb6a4fea72573a4920d0f2c3",
+      "olean": "fb26e3322aeac07b159aa6564481e9a8342da61a5354cf6dc8512f8748b0ddaf",
+      "log": "bac4fc9c9b17b972844279da824556df78523bde0fad6c2062198440df16e585",
+      "printed": [
+        "Root604Fr.Frontier.Root10.root10_dead_of_stock_replay",
+        "Root604Fr.Frontier.Root10.root10_dead_of_old_replay"
+      ]
+    },
+    "Root10Part00000": {
+      "source": "e98c2c99413efd644fd29ceed08ccbee23e637c5aba35189382ef0b0972dd706",
+      "olean": "d0eb75d51e89c932af4abda3bfb49e2ed5a0fcf961dbacbefa5510514a3e0b21",
+      "log": "1fbcd22b5e6e0f175f61444cd57655cf83608cde13f8aa78d184bafb14420316",
+      "printed": [
+        "Root604Fr.Wide10.Cert.d3"
+      ]
+    },
+    "Root10Residual": {
+      "source": "764deb9b850ac4edad0b6ceebefc9d84441b8bcae0ba42d4004af3f6a63292b5",
+      "olean": "dde060df22635c571b325bf90f7c14f58b394b1e1294a6e5629e46def02561ef",
+      "log": "7092559094c9b3f7c9878e478ad25a2f0c12eacba86fd6eea7e0b58f78033bc6",
+      "printed": [
+        "Root604Fr.Frontier.Root10.root10_dead_of_three"
+      ]
+    },
+    "Root10Spine": {
+      "source": "73d4e0252507a3d6e722bda23cdcc6fd647897fbc278117b09d263fea8f40d84",
+      "olean": "3994661ed74794db73c910336ed386303e40107830a5d7e2e52bb9f74310a5f2",
+      "log": "b46941d2bea9e94892d9ee63e62cda8b4b51996b7c462140f0d6c10a6dad3fb1",
+      "printed": [
+        "Root604Fr.Frontier.Root10.root10_dead_of_47_61"
+      ]
+    },
+    "Stock16Unit00000": {
+      "source": "9ad0353267f62ba34935ba9e3d0900994e2678f433e5d6e02648f01c68b9bc47",
+      "olean": "ba2e9e4dcdbdf31d6d39ccf3bd082ca7aabb5f0be22e417d5b2f3f6392ef1f2e",
+      "log": "b4e5e871574c22a285e4fac39fc766edafca3607b610731febad6576f8769724",
+      "printed": [
+        "Root604Fr.Frontier.Root10.Replay16.d0"
+      ]
+    },
+    "Wide10": {
+      "source": "1eae6fac0e7d024766cff85779f6f2f54d32fe9796e06083daa729085dc065cd",
+      "olean": "8991f8b7b95ab451c01574f0d06c88ebef8c5967149304502db2417ddbb1789a",
+      "log": "13c7f8151c47676e43a90c3d82a11f3b194b95557eaef73bdc63ee4c96075b53",
+      "printed": [
+        "Root604Fr.Wide10.sound",
+        "Root604Fr.Wide10.root10_bridge"
+      ]
+    },
+    "WideFamilies": {
+      "source": "61fe259d91aeba94f3bd2bb3d0cee9a526990e58b2ab197a8e69b16db5c85004",
+      "olean": "95a380c341526cda4794cf011a8fc51453b8575a85383cbfcbd252225a549b6a",
+      "log": "0e08a2bd882ddddbffdd6bbbf081c3bd3625795104758dddcef5dfcd4e1002f3",
+      "printed": [
+        "Root604Fr.Wide10.transfer",
+        "Root604Fr.Wide10.dead_run"
+      ]
+    },
+    "ZeroFirst": {
+      "source": "ce7b129658ca8c119194e68f0f744a1a4081c996b39b7f25c15e3f6068989a7f",
+      "olean": "b0020d59814b6596f1bc2ef01262ee931119bede239188f9fd9dfd7d3cf8315a",
+      "log": "0aa9a9983b9c0569b4ea72d33fa5b66f9f64bb06c7e92691f2425c3f5b082c0a",
+      "printed": [
+        "Root604Fr.Wide10.StockZero.stock125",
+        "Root604Fr.Wide10.StockZero.stock126",
+        "Root604Fr.Wide10.StockZero.stock127",
+        "Root604Fr.Wide10.StockZero.stock128",
+        "Root604Fr.Wide10.StockZero.stock129",
+        "Root604Fr.Wide10.StockZero.stock130",
+        "Root604Fr.Wide10.StockZero.stock131",
+        "Root604Fr.Wide10.StockZero.stock132",
+        "Root604Fr.Wide10.StockZero.stock133"
+      ]
+    }
+  }
+}

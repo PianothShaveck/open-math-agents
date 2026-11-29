@@ -1,0 +1,26 @@
+namespace Root604Fr
+theorem link_root0 {P : Finset ℕ} {d : ℕ} (C : Ctx P d 243 256 144)
+    (hs : St P d [31,19,17,13,11,7,5] 32 1 0) :
+    Link P [31,19,17,13,11,7,5] [31,19,17,13,11] rootFamilies
+      92897280 50115065 32 63 1 (liveC 32 rootFamilies) := by
+  refine ⟨by decide, by decide, by decide, by decide, fcomp_root0, ?_, ?_, by decide, by decide⟩
+  · intro p hp h1 h2 hx
+    exact cand_mem C hs fcomp_root0 (by decide) hp h1 (by omega) hx
+  · intro v hv
+    have h := liveC_sub rootFamilies hv
+    omega
+/-- The only remaining computational obligation for this root. -/
+theorem root0_of_certificate {t : ℕ} {Q : Finset ℕ} (ht : 33 ≤ t)
+    (hQ : ∀ p ∈ Q, p.Prime ∧ p ≠ 2 ∧ p ≠ 3)
+    (h23 : 23 ∉ Q) (h137 : 137 ∉ Q) (h547 : 547 ∉ Q)
+    (E : (2^(2^t)+1)*256*(∏ p ∈ Q, (p+1)) =
+      2^(2^t+1)*243*(∏ p ∈ Q, p))
+    (hs : St Q (2^t) [31,19,17,13,11,7,5] 32 1 0)
+    (f : ℕ)
+    (cert : searchF 243 256 144 [] f [31,19,17,13,11] rootFamilies
+      92897280 50115065 32 63 1 0 (liveC 32 rootFamilies) = true) : False := by
+  have C := context604 ht hQ h23 h137 h547 E
+  exact sound C [] (by simp) f _ _ _ _ _ _ _ _ _ _ (link_root0 C hs) cert hs
+end Root604Fr
+#print axioms Root604Fr.link_root0
+#print axioms Root604Fr.root0_of_certificate

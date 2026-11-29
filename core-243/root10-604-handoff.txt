@@ -1,0 +1,35 @@
+Radice 10 (indice zero-based), caso 604, Erdős 1052, nucleo 3^5.
+Stato UTC 2026-11-29T16:58:01.545671+00:00. Il teorema incondizionato root10_dead resta in attesa del replay del kernel.
+
+Il checker locale Wide10.searchF estende il limite di famK, Fcomp, cand_mem e stepB da 2^60 a 2^144. Un superamento del limite restituisce false. Wide10.sound usa il Ctx e lo St originali. La soglia del test di Fermat in deadF resta a 2^64, dove oltre soglia la prova composta può ancora usare il gcd. Il parametro m0 del test lowF resta 144. Nessuna ipotesi aggiuntiva su t: context604 fornisce il Ctx partendo da a=2^t e t≥33.
+
+All'ingresso c10 gli aperti sono 43,31,19,13 e il residuo ternario vale 3. Ogni e squarefree con fattori primi negli aperti divide il loro prodotto, per dvd_of_primes. Quindi 3^j e ≤ 27·43·31·19·13 < 2^60. Wide10.root10_bridge trasferisce un Dead ampio di c10 al Dead richiesto. WideFamilies.transfer ricostruisce le famiglie complete di un qualunque stato di frontiera dai suoi aperti, conservando la lista dei candidati garantita dal Link stock.
+
+Il DAG ha 4514 blocchi con radice d4513, tutti raggiungibili dalla radice. chunks.jsonl contiene [id,fuel,idFigli,[lo,hi,b,m,S,Pi,O,l]]. La famiglia è allFamilies b O. I dati crossings.jsonl elencano i 34 primi ingressi di un ramo attivo sopra 2^60. Sono 2802 nodi in totale. Il generatore C++ e audit.cpp servono per scoperta e verifica aritmetica indipendente dal kernel. Il verdetto distingue gli olean già verificati dai candidati Lean generati.
+
+Cap già verificato dal kernel. Importare HighStock, con il percorso della directory isolata più compress604/extension e compress604/root0-batches in LEAN_PATH. Root604Fr.Frontier.Root10.highStates_dead C extra fornisce tutti i Dead stock per l'oracolo highStates extra. root10_dead_of_stock_replay C riceve runFuel fuel (highStates 16) c10 = true. root10_dead_of_old_replay C usa highStates 0 sullo stato con m=0. Ogni riga del teorema Root604Fr.Frontier.Root10.all_high_dead nel modulo HighLedger supporta qualunque lista F e qualunque offset naturale. I log mostrano solo propext, Classical.choice, Quot.sound.
+
+Root10Spine (namespace Root604Fr.Frontier.Root10) riduce la radice ai due stati enters47 ed enters61. I blocchi 0..4475 appartengono al ramo 47. I blocchi 4476..4512 appartengono al complemento; il blocco 4513 collega i quattro blocchi figli 4475,4488,4511,4512 alla radice. Vedere root10-verdict.json per i moduli kernel accettati alla consegna.
+Root604Fr.Frontier.Root10.root10_dead_of_three è accettato. Oltre al ramo enters47 bastano i due stati residue4488 e residue4511 del ramo alternativo.
+Audit stock con offset 0 e i 34 oracoli ammessi dal kernel: VERIFIED STOCK offset 0 with 34 kernel cap oracles, chunks 4514 links 4513 expanded tree nodes 15551541 above cap 0 max active hi 1152918205535076353 m0 divergent low cuts 0; 88.09 seconds, RSS 19208 KiB. Il confronto sugli offset è registrato separatamente nell’audit ampio.
+Il replay Lean è stato sospeso alle 16:56:18 UTC per la priorità a R17 e RemainingTarget. Nessun verificatore root10 è rimasto in coda al lock.
+Audit aritmetico completo: VERIFIED chunks 4514 links 4513 expanded tree nodes 15554309 above cap 1595 max active hi 402876962439806439128513 m0 divergent low cuts 0
+
+Riproduzione nel checkout usato per la prova. Dal checkout open-math-agents, usare tar -xzf /mnt/c/Users/miste/Desktop/root10-604-kernel-handoff.tar.gz -C .oma e poi cd .oma/604-root10. I moduli compress604 e formal-conjectures rimangono affiancati alla directory isolata. La versione Lean è 4.33.1. I moduli originali PrefixBase e Root604Base sono forniti dal checkout e identificati dai digest nel verdetto. check.py usa -j1 e prende /tmp/erdos142-lean.lock prima di avviare Lean. Il limite predefinito per memoria privata è 2500000 KiB, impostabile con ROOT10_ANON_KIB. La prova numerica non autorizza una sottomissione.
+
+Per ricontrollare il ponte e gli oracoli:
+  export PATH="$HOME/.elan/bin:$PATH"
+  for module in Wide10 WideFamilies ZeroFirst HighLedger HighStock; do python3 check.py "$module" || break; done
+
+Il file stock-offset0-sources.tar.gz incluso contiene già tutti i 4514 moduli sorgente stock con offset 0 e 4513 import fra blocchi. Il candidato finale è Root604Fr.Frontier.Root10.Replay0.root10_dead nel modulo Stock0Unit04513. Per il certificato ampio il candidato finale è Root604Fr.Wide10.Cert.root10_dead nel modulo Root10Final. HighStock, HighLedger e i relativi olean sono già accettati. Il certificato di cap si importa separatamente dal replay dei blocchi ordinari.
+
+Il ramo con primo successivo 61 ha anche un pacchetto ridotto. branch61-small-memory-sources.tar.gz contiene 38 moduli e 258 equazioni piccole. Sei fatti iniziali sono trasferiti da Alt4476, Alt4478, Alt4480 già accettati. Le equazioni delle partizioni e quella finale condizionata a enters47 sono state controllate nel verificatore nativo stock (short-audit.log); il loro replay Lean è pendente. Per riprendere dopo il rilascio delle priorità:
+  tar -xzf branch61-small-memory-sources.tar.gz
+  for n in $(seq 4476 4512); do python3 check.py R10Short$n || break; done
+  python3 check.py R10ShortFinal
+
+Per continuare gradualmente il certificato con il checker stock:
+  python3 stock_replay.py --offset 16 --limit 1
+Il singolo blocco base a offset 16 è stato provato anche da questo runner. L’opzione --subchunk 350 genera equazioni più corte per la memoria; la suddivisione è stata provata sul generatore, senza replay Lean aggiuntivo prima della sospensione. La ripresa usa gli hash di sorgente, olean e dipendenze. Senza --limit il runner tenta tutti i blocchi della sola radice 10, in serie. --emit-only rende i sorgenti senza avviare Lean. --offset 0 rende la versione per la schedulazione preesistente. Per il checker ampio i 1129 Root10Part*.lean e Root10Final.lean sono già generati; un modulo di quattro blocchi può superare il limite privato predefinito. Per questo viene fornito anche il replay stock a singolo blocco.
+
+Attribuzioni documentate: checker S19E1052Fr e ricerca di aroth01; fatti e limiti di peso di adammcarter; frontiera e traversata di i-kacba, note #297899/#318639; ponte Seed604 e certificato Root604Fr preesistenti. Stato storico e audit del target registrati in compress604/handoff.txt e audit-live-all.log; nessuna PR è stata creata o aggiornata.

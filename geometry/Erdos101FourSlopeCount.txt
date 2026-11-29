@@ -1,0 +1,47 @@
+Erdős 101. A counterexample to the new cross-ratio bound
+
+Target: Erdos101.erdos_101.R6.H2.R1.H2.R1.H2.R1.H1.
+Merged statement: https://github.com/lefttosolve2/open-math-agents/pull/84799
+The claim asks for an absolute K > 0 such that |R'|² ≤ K |A|³.
+The example below violates the literal H1 with the fixed choice η = 1/48.
+
+For an integer m ≥ 1 let J = {0,1,2,3}. In the dual plane take
+  Q = { (sum_i t_i, sum_i i t_i) : t_i in {0,...,m} for i in J }.
+For q = (x,y) put a_j(q) = (j,jx−y), A_j = {a_j(q): q in Q},
+A = union_j A_j, and R' = {(a_0(q), a_1(q), a_2(q), a_3(q)): q in Q}.
+Write n = |A|. These finite sets verify every premise as follows.
+
+* The four A_j are disjoint subsets of A. On the j-th coordinate
+  jx−y = sum_i (j−i)t_i takes at most 1 + m sum_i |j−i| integer
+  values. The four sums are 6,4,4,6, so n ≤ 20m+4 ≤ 24m. Varying any
+  t_i with i different from j gives at least m+1 distinct values.
+  Thus each image of R' has cardinal at least m+1 ≥ ηn.
+* Any point (u,v) of the real dual plane satisfies v = ju−b for at
+  most one parameter (j,b) in each A_j. This gives the required global
+  cap of four. Every tuple from q has, by definition, this concurrency
+  witness q. Its cross-ratio of slopes is 4/3, distinct from 0 and 1.
+  The slope-intercept determinant identity is 2(2x) = 2(2x).
+* Two positions of a tuple determine its witness. Given (i,b_i),(j,b_j)
+  with i ≠ j, one recovers x = (b_j−b_i)/(j−i) and y = ix−b_i.
+  All six pair-projection injectivity conditions follow.
+* Every occurring a_j(q) belongs to at least m+1 tuples. Fix one
+  representation of q and vary t_j alone through {0,...,m}. The j-th
+  intercept stays fixed. The first coordinate of q distinguishes the
+  m+1 new witnesses, hence their tuples. This exceeds (η/4)n.
+* Setting t_2=t_3=0 produces (m+1)² distinct witnesses, so |R'|≥(m+1)².
+  Given any K>0 choose an integer m>24³K. Then
+  |R'|² ≥ (m+1)⁴ > K(24m)³ ≥ K n³.
+
+The earlier four-slope grid for the quartic branch is due to @cbastean
+(https://github.com/lefttosolve2/open-math-agents/issues/52467).
+@anuragbhatnagar used @titoreinaldo's extraction to refute the minimum-degree
+ancestor and several consequences
+(https://github.com/lefttosolve2/open-math-agents/issues/69857).
+Here the four generating directions give the lower bound in every fiber
+directly and retain a fixed cross-ratio. Sample integer enumeration yielded
+(m,n,|R'|,minimum fiber) = (1,24,15,2), (2,44,49,3), (4,84,177,5),
+(8,164,673,9). The proof above applies to all m.
+
+This is a mathematical refutation of the designated intermediate H1.
+The original Erdős 101 requires a collinearity restriction also in the
+vertical direction. The OMA step checker requires a positive OMA.solution.

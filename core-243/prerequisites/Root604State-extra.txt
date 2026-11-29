@@ -1,0 +1,24 @@
+namespace Root604Fr
+theorem state_root0 {t : ℕ} {Q : Finset ℕ} (ht : 33 ≤ t)
+    (hQ : ∀ p ∈ Q, p.Prime ∧ p ≠ 2 ∧ p ≠ 3)
+    (E : (2^(2^t)+1)*256*(∏ p ∈ Q, (p+1)) =
+      2^(2^t+1)*243*(∏ p ∈ Q, p))
+    (incl : ∀ p ∈ ([31,19,17,13,11,7,5] : List ℕ), p ∈ Q)
+    (closed : ∀ p ∈ Q, p < 32 → p ∈ ([31,19,17,13,11,7,5] : List ℕ)) :
+    St Q (2^t) [31,19,17,13,11,7,5] 32 1 0 := by
+  classical
+  obtain ⟨hb,hm⟩ := ledger604 ht hQ E
+  refine ⟨incl, by decide, closed, ?_, ?_⟩
+  · let X := ([31,19,17,13,11,7,5] : List ℕ).toFinset
+    have hX : X ⊆ Q := by intro p hp; exact incl p (List.mem_toFinset.mp hp)
+    have he : Q.filter (fun p => p ∉ ([31,19,17,13,11,7,5] : List ℕ)) = Q \ X := by
+      ext p
+      simp [X]
+    have hs := Finset.sum_sdiff hX (f := fun p : ℕ => (p+1).factorization 3)
+    have hx : ∑ p ∈ X, (p+1).factorization 3 = 4 := by decide +kernel
+    rw [he]
+    omega
+  · simp only [zero_add]
+    exact (Finset.sum_le_sum_of_subset (Finset.filter_subset _ _)).trans hm
+end Root604Fr
+#print axioms Root604Fr.state_root0

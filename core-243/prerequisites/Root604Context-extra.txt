@@ -1,0 +1,32 @@
+namespace Root604Fr
+/-- Instantiation of the checker context from the actual 604 balance. -/
+theorem context604 {t : ℕ} {Q : Finset ℕ} (ht : 33 ≤ t)
+    (hQ : ∀ p ∈ Q, p.Prime ∧ p ≠ 2 ∧ p ≠ 3)
+    (h23 : 23 ∉ Q) (h137 : 137 ∉ Q) (h547 : 547 ∉ Q)
+    (E : (2^(2^t)+1)*256*(∏ p ∈ Q, (p+1)) =
+      2^(2^t+1)*243*(∏ p ∈ Q, p)) : Ctx Q (2^t) 243 256 144 := by
+  have hP : ∀ p ∈ Q, p.Prime ∧ p ≠ 2 := fun p hp => ⟨(hQ p hp).1,(hQ p hp).2.1⟩
+  have hK : ∀ c : ℕ, c.Prime → c ∣ 243 → c ∈ ({3} : Finset ℕ) := by
+    simpa using (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.prime_dvd_prime_pow
+      (z:=3) (e:=5) (by norm_num))
+  obtain ⟨S1, -, S3, -, -, S6, -, -⟩ := facts hP hK E
+  have hn3 : ∀ {c : ℕ}, c ≠ 3 → c ∉ ({3} : Finset ℕ) := fun h h' => h (Finset.mem_singleton.mp h')
+  refine { hP := hP, E := E, hK0 := by norm_num, hK'0 := by norm_num
+           s1 := fun c hc hc2 hc3 p hp hd => S1 c hc hc2 (hn3 hc3) p hp hd
+           s3 := fun c hc hc2 hc3 p hp p' hp' hd hd' => S3 c hc hc2 (hn3 hc3) p hp p' hp' hd hd'
+           s6 := fun c hc hc2 hc3 p hp => S6 c hc hc2 (hn3 hc3) p hp
+           hY0 := ?_, hm := ?_, seed := ?_ }
+  · intro y hy hyQ
+    simp only [List.mem_cons, List.mem_nil_iff, or_false] at hy
+    rcases hy with rfl | rfl | rfl | rfl
+    · exact (hQ 3 hyQ).2.2 rfl
+    · exact h23 hyQ
+    · exact h137 hyQ
+    · exact h547 hyQ
+  · have h := Nat.pow_le_pow_right (by decide : 0 < 2) (show 8 ≤ t by omega)
+    norm_num at h ⊢
+    omega
+  · intro X hX hb
+    exact Seed604.seedF_of_zero_budget ht hQ E hX (fun _ h => h) hb
+end Root604Fr
+#print axioms Root604Fr.context604
