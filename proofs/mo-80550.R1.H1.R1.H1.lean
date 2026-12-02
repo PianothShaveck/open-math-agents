@@ -10,7 +10,10 @@ v all w ≥ max(41v,v²) are excluded. At p≥w the p-adic valuations of the
 two normalized outer products must agree exactly. For coprime widths the
 quantitative bounds exclude every w≥13; the remaining widths above eight
 need only the left margin test, checked in the kernel. Every two-term inner
-interval is excluded as well. For any remaining collision, the numerator
+interval is excluded as well. With left margin i=1, the necessary
+inequalities 2(r-1)(t+1)<v+1 and 3^r<w*2^r force w<1024 at a
+collision. Two-modulus certificates exclude the 26 surviving triples,
+so this whole class is also settled at every pair of widths. For any remaining collision, the numerator
 of the reduced outer binomial ratio divides lcm(1,...,w)^7; consequently
 s+1 <= 16384*(t+w) and s+1 < 4096*w^2.
 
@@ -959,6 +962,457 @@ theorem quadratic_region {w v i r t s : ℕ} (shape : i+v+r=w) (hir : i<r) (hv :
   have h := linear_endpoint shape hir hv margin eq
   norm_num at h
   exact ⟨hh,by omega⟩
+
+private theorem first_binomial (M B n : ℕ) :
+    M^(n+1)+(n+1)*B*M^n ≤ (M+B)^(n+1) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    calc
+      _ ≤ (M^(n+1)+(n+1)*B*M^n)*(M+B) := by
+        simp only [pow_succ]; nlinarith [Nat.zero_le ((n+1)*B^2*M^n)]
+      _ ≤ (M+B)^(n+1)*(M+B) := Nat.mul_le_mul_right _ ih
+      _ = _ := (pow_succ ..).symm
+
+private theorem left_scaled_margin {w v r t : ℕ} (shape : 1+v+r=w) (hv : 0<v)
+    (margin : rising w t ^ v < rising v (t+1)^w) :
+    let A := 2*(t+1)
+    let B := v+1
+    A*(A+2*B)^r < (A+B)^(r+1) := by
+  let L := t+1
+  let U := rising v (t+1)
+  let R := rising r (t+1+v)
+  let M := 2*L+(v+1)
+  have ho : rising w t = L*U*R := by
+    rw [←shape,rising_add,rising_add]
+    simp [L,U,R,rising,Nat.add_assoc]
+  have hr : (L+(v+1))^r ≤ R := by
+    calc
+      _ = ∏ _j ∈ range r, (L+(v+1)) := by simp
+      _ ≤ _ := prod_le_prod (fun _ _ => Nat.zero_le _) (fun j _ => by
+        change L+(v+1) ≤ t+1+v+j+1; dsimp [L]; omega)
+  have hi : (L*R)^v < U^(r+1) := by
+    apply (Nat.mul_lt_mul_right (pow_pos (rising_pos v (t+1)) v)).mp
+    calc
+      (L*R)^v * U^v = (rising w t)^v := by rw [ho,←mul_pow]; ring
+      _ < U^w := margin
+      _ = U^(r+1)*U^v := by rw [←pow_add]; congr 1; omega
+  have hp := inner_pair v (t+1)
+  have hU : 2^v*U ≤ M^v := by
+    apply (Nat.pow_le_pow_iff_left (by decide : 2≠0)).mp
+    calc
+      _ = 4^v * U^2 := by rw [mul_pow,←pow_mul,Nat.mul_comm v 2,pow_mul]; norm_num
+      _ ≤ (M^2)^v := hp
+      _ = _ := by rw [←pow_mul,←pow_mul,Nat.mul_comm 2 v]
+  have hl := (Nat.pow_le_pow_left (Nat.mul_le_mul_left L hr) v).trans_lt hi
+  apply (Nat.pow_lt_pow_iff_left hv.ne').mp
+  calc
+    _ = (2^v)^(r+1) * (L*(L+(v+1))^r)^v := by
+      dsimp [L]; rw [show 2*(t+1)+2*(v+1)=2*((t+1)+(v+1)) by ring,mul_pow]
+      simp only [mul_pow, pow_succ,←pow_mul]; ring
+    _ < (2^v)^(r+1)*U^(r+1) := Nat.mul_lt_mul_of_pos_left hl (by positivity)
+    _ = (2^v*U)^(r+1) := (mul_pow ..).symm
+    _ ≤ (M^v)^(r+1) := Nat.pow_le_pow_left hU _
+    _ = _ := by dsimp [M,L]; rw [←pow_mul,←pow_mul,Nat.mul_comm v (r+1)]
+
+/-- With one term in the left margin, a surviving right margin has
+logarithmic length at most twice the binary logarithm of the outer width. -/
+theorem first_margin_geometry {w v r t : ℕ} (shape : 1+v+r=w) (hir : 1 < r) (hv : 0<v)
+    (margin : rising w t ^ v < rising v (t+1)^w) :
+    2*(r-1)*(t+1)<v+1 ∧ 3^r < w*2^r := by
+  let A := 2*(t+1)
+  let B := v+1
+  let M := A+B
+  have h := left_scaled_margin shape hv margin
+  change A*(A+2*B)^r < M^(r+1) at h
+  have he : A+2*B=M+B := by dsimp [M]; omega
+  rw [he] at h
+  obtain ⟨n,hn⟩ : ∃ n, r=n+1 := ⟨r-1,by omega⟩
+  have hbin := first_binomial M B n
+  rw [←hn] at hbin
+  have hh := (Nat.mul_le_mul_left A hbin).trans_lt h
+  have hM : 0<M := by dsimp [M,A,B]; omega
+  have hB : 0<B := by dsimp [B]; omega
+  have hA : 0<A := by dsimp [A]; omega
+  have hlin : A*r < M := by
+    apply (Nat.mul_lt_mul_right (Nat.mul_pos hB (pow_pos hM n))).mp
+    have H : A*M^r+(A*r)*(B*M^n) < A*M^r+M*(B*M^n) := calc
+      _ = A*(M^r+r*B*M^n) := by ring
+      _ < M^(r+1) := hh
+      _ = _ := by rw [pow_succ M r,hn,pow_succ M n]; dsimp [M]; ring
+    omega
+  have hAB : A ≤ B := by
+    have := Nat.mul_le_mul_left A (show 2≤r by omega)
+    dsimp [M] at hlin
+    omega
+  have triple : 3*M≤2*(M+B) := by dsimp [M]; omega
+  have fac : A*3^r < 2^r*M := by
+    apply (Nat.mul_lt_mul_right (pow_pos hM r)).mp
+    calc
+      _ = A*(3*M)^r := by rw [mul_pow]; ring
+      _ ≤ A*(2*(M+B))^r := Nat.mul_le_mul_left A (Nat.pow_le_pow_left triple _)
+      _ = 2^r*(A*(M+B)^r) := by rw [mul_pow]; ring
+      _ < 2^r*M^(r+1) := Nat.mul_lt_mul_of_pos_left h (by positivity)
+      _ = _ := by rw [pow_succ]; ring
+  have hMA : M ≤ A*w := by
+    have aa := Nat.mul_le_mul_right (w-1) (show 1≤A by omega)
+    have ww : w=(w-1)+1 := by omega
+    calc
+      _ ≤ A+A*(w-1) := by dsimp [M,B]; omega
+      _ = _ := by nth_rw 2 [ww]; ring
+  refine ⟨?_,?_⟩
+  · have H := hlin
+    change 2*(t+1)*r < 2*(t+1)+(v+1) at H
+    rw [show r=(r-1)+1 by omega] at H
+    nlinarith
+  · apply (Nat.mul_lt_mul_left hA).mp
+    exact fac.trans_le (by calc
+      2^r*M ≤ 2^r*(A*w) := Nat.mul_le_mul_left _ hMA
+      _ = _ := by ring)
+
+private theorem log_cut {k : ℕ} (hk : 10≤k) : 8*(k+1)^2 < 2^k := by
+  induction k, hk using Nat.le_induction with
+  | base => decide
+  | succ k hk ih =>
+    rw [pow_succ 2 k]; nlinarith
+
+theorem first_margin_width {w v r t s : ℕ} (shape : 1+v+r=w) (hir : 1 < r) (hv : 0<v)
+    (margin : rising w t ^ v < rising v (t+1)^w)
+    (eq : rising w t ^ v * rising v (s+r)^w = rising w s ^ v * rising v (t+1)^w) :
+    w<1024 := by
+  let k := Nat.log 2 w
+  have hw : 0<w := by omega
+  have rsmall := (first_margin_geometry shape hir hv margin).2
+  have hr : r/2 ≤ k := by
+    apply Nat.le_log_of_pow_le (by decide : 1<2)
+    apply le_of_lt
+    apply (Nat.mul_lt_mul_right (by positivity : 0<2^r)).mp
+    apply lt_of_le_of_lt _ rsmall
+    apply (Nat.pow_le_pow_iff_left (by decide : 2≠0)).mp
+    calc
+      _ = 2^(r/2*2)*(4:ℕ)^r := by rw [mul_pow,←pow_mul,←pow_mul,Nat.mul_comm r 2]; congr 1; exact (pow_mul 2 2 r)
+      _ ≤ 2^r*4^r := Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (by omega))
+      _ = 8^r := (mul_pow ..).symm
+      _ ≤ 9^r := Nat.pow_le_pow_left (by decide) _
+      _ = _ := by rw [←pow_mul,Nat.mul_comm r 2,pow_mul]; norm_num
+  have g : w.gcd v ≤ r+1 := by
+    have d : w.gcd v ∣ w-v := Nat.dvd_sub (Nat.gcd_dvd_left ..) (Nat.gcd_dvd_right ..)
+    rw [show w-v=r+1 by omega] at d
+    exact Nat.le_of_dvd (by omega) d
+  have bound := reduced_width_necessary shape hir hv margin eq
+  have wh : w<2^(k+1) := Nat.lt_pow_succ_log_self (by decide) w
+  have hi : 2^(w/w.gcd v) < 2^((k+1)*4) := calc
+    _ ≤ 4*2^(w/w.gcd v) := by omega
+    _ < w^4 := bound
+    _ < (2^(k+1))^4 := Nat.pow_lt_pow_left wh (by decide)
+    _ = _ := (pow_mul ..).symm
+  have W := (Nat.pow_lt_pow_iff_right (by decide : 1<2)).mp hi
+  have wbound : w ≤ 8*(k+1)^2 := calc
+    _ = (w/w.gcd v)*(w.gcd v) := (Nat.div_mul_cancel (Nat.gcd_dvd_left ..)).symm
+    _ ≤ ((k+1)*4)*(2*(k+1)) := Nat.mul_le_mul W.le (by omega)
+    _ = _ := by ring
+  by_contra! h
+  have k10 : 10≤k := Nat.le_log_of_pow_le (by decide : 1<2) (by norm_num; omega)
+  have := Nat.pow_log_le_self 2 hw.ne'
+  change 2^k≤w at this
+  exact (not_lt_of_ge this) (wbound.trans_lt (log_cut k10))
+
+private theorem left_rec_mod {p x y : ℕ} (h : x ≡ y [MOD p]) (w : ℕ) :
+    prodRec w x ≡ prodRec w y [MOD p] := by
+  induction w with
+  | zero => rfl
+  | succ w ih => exact ih.mul ((h.add_right w).add_right 1)
+
+private def gapL (w v r t s V : ℕ) := prodRec w t ^ V * prodRec v (s+r)
+private def gapR (v r t s V : ℕ) :=
+  (prodRec r s * (s+r+v+1))^V * prodRec v (t+1)^(V+1)
+
+private theorem gap_balance {w v r t s V : ℕ} (shape : 1+v+r=w)
+    (ve : V*(r+1)=v) (we : (V+1)*(r+1)=w)
+    (eq : rising w t ^ v * rising v (s+r)^w = rising w s ^ v * rising v (t+1)^w) :
+    gapL w v r t s V = gapR v r t s V := by
+  let U := rising v (s+r)
+  let A := rising w t
+  let B := rising v (t+1)
+  let D := rising r s*(s+r+v+1)
+  have ho : rising w s = D*U := by
+    rw [show w=r+v+1 by omega,rising_add,rising_add]
+    have one : rising 1 (s+(r+v)) = s+r+v+1 := by simp [rising,Nat.add_assoc]
+    rw [one]; dsimp [D,U]; ring
+  have bal : A^V * U^(V+1) = (D*U)^V*B^(V+1) := by
+    apply Nat.pow_left_injective (by omega : r+1≠0)
+    change (A^V * U^(V+1))^(r+1) = ((D*U)^V * B^(V+1))^(r+1)
+    rw [mul_pow (A^V) (U^(V+1)),mul_pow ((D*U)^V) (B^(V+1)),←pow_mul,←pow_mul,←pow_mul,←pow_mul,ve,we,←ho]
+    exact eq
+  have up : 0<U := rising_pos .. 
+  simp only [gapL,gapR,prodRec_eq]
+  change A^V * U = D^V*B^(V+1)
+  apply Nat.mul_right_cancel (pow_pos up V)
+  calc
+    _ = A^V * U^(V+1) := by rw [pow_succ]; ring
+    _ = _ := bal
+    _ = _ := by rw [mul_pow]; ring
+
+private def gapMod (w v r t V p : ℕ) : Bool :=
+  (List.range p).all fun z => decide (gapL w v r t z V % p ≠ gapR v r t z V % p) ||
+    ((z+t+w+1)%p==0)
+
+private theorem gapMod_sound {w v r t V s p : ℕ} (hp : 0<p) (h : gapMod w v r t V p)
+    (eq : gapL w v r t s V = gapR v r t s V) : p ∣ s+t+w+1 := by
+  have hc := List.all_eq_true.mp h (s%p) (List.mem_range.mpr (Nat.mod_lt _ hp))
+  have hz : s%p ≡ s [MOD p] := Nat.mod_modEq _ _
+  have hL : gapL w v r t (s%p) V ≡ gapL w v r t s V [MOD p] :=
+    (left_rec_mod (hz.add_right r) v).mul_left _
+  have hR : gapR v r t (s%p) V ≡ gapR v r t s V [MOD p] :=
+    (((left_rec_mod hz r).mul (((hz.add_right r).add_right v).add_right 1)).pow V).mul_right _
+  have same : gapL w v r t (s%p) V%p = gapR v r t (s%p) V%p := by
+    rw [show gapL w v r t (s%p) V%p = gapL w v r t s V%p from hL,eq]
+    exact hR.symm
+  have ht := ((hz.add_right t).add_right w).add_right 1
+  apply Nat.dvd_of_mod_eq_zero
+  rw [←show (s%p+t+w+1)%p=(s+t+w+1)%p from ht]
+  simpa [same] using hc
+
+private def gapPrimes : ℕ → ℕ → ℕ → ℕ × ℕ
+  | 12, 2, 0 => (17, 19)
+  | 15, 2, 0 => (23, 41)
+  | 18, 2, 0 => (29, 31)
+  | 18, 2, 1 => (29, 41)
+  | 21, 2, 0 => (31, 37)
+  | 21, 2, 1 => (31, 41)
+  | 24, 2, 0 => (37, 67)
+  | 24, 2, 1 => (37, 41)
+  | 27, 2, 0 => (37, 41)
+  | 27, 2, 1 => (41, 47)
+  | 27, 2, 2 => (41, 43)
+  | 30, 2, 0 => (43, 59)
+  | 30, 2, 1 => (43, 47)
+  | 30, 2, 2 => (47, 53)
+  | 33, 2, 0 => (47, 59)
+  | 33, 2, 1 => (47, 59)
+  | 33, 2, 2 => (53, 59)
+  | 33, 2, 3 => (53, 59)
+  | 36, 2, 0 => (53, 59)
+  | 36, 2, 1 => (53, 59)
+  | 36, 2, 2 => (53, 59)
+  | 36, 2, 3 => (53, 59)
+  | 40, 3, 0 => (59, 67)
+  | 44, 3, 0 => (61, 71)
+  | 48, 3, 0 => (67, 73)
+  | 52, 3, 0 => (73, 79)
+  | _, _, _ => (0,0)
+
+private def gapCert (w v r t : ℕ) :=
+  let pq := gapPrimes w r t
+  let V := v/(r+1)
+  decide (V*(r+1)=v ∧ (V+1)*(r+1)=w ∧ 0<pq.1 ∧ 0<pq.2 ∧ pq.1.Coprime pq.2 ∧
+    2*(t+w)^2+t+w+1<pq.1*pq.2) && gapMod w v r t V pq.1 && gapMod w v r t V pq.2
+
+private def scanGap (w : ℕ) : Bool :=
+  if 8<w then (List.range 18).all fun r =>
+    let v := w-r-1
+    if 1<r ∧ 0<v ∧ ¬w.Coprime v ∧ 3^r < w*2^r ∧ 2^(w/w.gcd v)≤(3*w)^2 then
+      (List.range ((v+1)/(2*(r-1))+1)).all fun t =>
+        if 2*(r-1)*(t+1)<v+1 ∧ 2^(w/w.gcd v)≤(2*(t+w))^2 ∧ prodRec w t^v<prodRec v (t+1)^w
+          then gapCert w v r t else true
+    else true
+  else true
+
+private def scanBlock (b : ℕ) := (List.range 32).all fun k => scanGap (32*b+k)
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_0 : scanBlock 0 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_1 : scanBlock 1 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_2 : scanBlock 2 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_3 : scanBlock 3 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_4 : scanBlock 4 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_5 : scanBlock 5 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_6 : scanBlock 6 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_7 : scanBlock 7 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_8 : scanBlock 8 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_9 : scanBlock 9 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_10 : scanBlock 10 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_11 : scanBlock 11 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_12 : scanBlock 12 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_13 : scanBlock 13 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_14 : scanBlock 14 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_15 : scanBlock 15 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_16 : scanBlock 16 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_17 : scanBlock 17 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_18 : scanBlock 18 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_19 : scanBlock 19 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_20 : scanBlock 20 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_21 : scanBlock 21 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_22 : scanBlock 22 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_23 : scanBlock 23 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_24 : scanBlock 24 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_25 : scanBlock 25 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_26 : scanBlock 26 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_27 : scanBlock 27 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_28 : scanBlock 28 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_29 : scanBlock 29 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_30 : scanBlock 30 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem block_31 : scanBlock 31 := by decide +kernel
+private theorem block_all (b : ℕ) (hb : b<32) : scanBlock b := by
+  interval_cases b
+  · exact block_0
+  · exact block_1
+  · exact block_2
+  · exact block_3
+  · exact block_4
+  · exact block_5
+  · exact block_6
+  · exact block_7
+  · exact block_8
+  · exact block_9
+  · exact block_10
+  · exact block_11
+  · exact block_12
+  · exact block_13
+  · exact block_14
+  · exact block_15
+  · exact block_16
+  · exact block_17
+  · exact block_18
+  · exact block_19
+  · exact block_20
+  · exact block_21
+  · exact block_22
+  · exact block_23
+  · exact block_24
+  · exact block_25
+  · exact block_26
+  · exact block_27
+  · exact block_28
+  · exact block_29
+  · exact block_30
+  · exact block_31
+
+private theorem high_r {r : ℕ} (h : 18≤r) : 1024*2^r ≤ 3^r := by
+  induction r,h using Nat.le_induction with
+  | base => decide
+  | succ r hr ih =>
+    rw [pow_succ 2, pow_succ 3, ←Nat.mul_assoc]
+    exact (Nat.mul_le_mul_right 2 ih).trans (Nat.mul_le_mul_left _ (by decide))
+
+/-- No positive collision at any nonnegative right endpoint when the
+left margin has length one, independently of both interval widths. -/
+theorem one_left_margin {w v r t s : ℕ} (shape : 1+v+r=w) (hir : 1 < r) (hv : 0<v)
+    (hw : 8<w) (margin : rising w t ^ v < rising v (t+1)^w) :
+    rising w t ^ v * rising v (s+r)^w ≠ rising w s ^ v * rising v (t+1)^w := by
+  by_cases cop : w.Coprime v
+  · exact coprime_widths shape hir hv hw cop margin
+  intro eq
+  have size := first_margin_width shape hir hv margin eq
+  obtain ⟨ta,ra⟩ := first_margin_geometry shape hir hv margin
+  have small : 2^(w/w.gcd v) ≤ (2*(t+w))^2 := by
+    by_contra! h; exact divisor_width_exclusion shape hir hv h eq
+  have rb : r<18 := by
+    by_contra! h; have H := high_r h
+    exact (not_lt_of_ge ((Nat.mul_le_mul_right _ size.le).trans H)) ra
+  have tsmall : 2*t≤w := by
+    have := Nat.mul_le_mul_right (t+1) (show 2≤2*(r-1) by omega)
+    omega
+  have wsmall := small.trans (Nat.pow_le_pow_left (show 2*(t+w) ≤ 3*w by omega) 2)
+  have T0 := List.all_eq_true.mp (block_all (w/32) (by omega)) (w%32)
+    (List.mem_range.mpr (Nat.mod_lt _ (by decide)))
+  rw [show 32*(w/32)+w%32=w by omega,scanGap,if_pos hw] at T0
+  have R := List.all_eq_true.mp T0 r (List.mem_range.mpr rb)
+  dsimp only at R
+  rw [show w-r-1=v by omega,if_pos ⟨hir,hv,cop,ra,wsmall⟩] at R
+  have hrt : t≤(v+1)/(2*(r-1)) := by
+    apply (Nat.le_div_iff_mul_le (by omega)).mpr
+    nlinarith
+  have T := List.all_eq_true.mp R t (List.mem_range.mpr (by omega))
+  have m : prodRec w t^v<prodRec v (t+1)^w := by simpa only [prodRec_eq] using margin
+  rw [if_pos ⟨ta,small,m⟩] at T
+  simp only [gapCert,Bool.and_eq_true,decide_eq_true_eq] at T
+  obtain ⟨⟨⟨ve,we,hp,hq,pq,large⟩,hp'⟩,hq'⟩ := T
+  have bal := gap_balance shape ve we eq
+  have hd := pq.mul_dvd_of_dvd_of_dvd (gapMod_sound hp hp' bal) (gapMod_sound hq hq' bal)
+  have low := Nat.le_of_dvd (by omega : 0<s+t+w+1) hd
+  have hb := polynomial_endpoint shape hv (by omega) eq
+  omega
+
+/-- The precise least-crossing assertion of the registered reduction for
+the union of the proved shape families. -/
+theorem strict_crossing_solved_classes (i v r t : ℕ) (hir : i < r) (hv : 0 < v)
+    (hw : 8 < i + v + r) (margin : rising (i+v+r) t ^ v < rising v (t+i)^(i+v+r))
+    (scope : (i+v+r).Coprime v ∨ v=2 ∨ i=1 ∨ max (41*v) (v^2) ≤ i+v+r) :
+    let w := i+v+r
+    let k := sInf {s : ℕ | rising w t^v * rising v (s+r)^w ≤ rising w s^v * rising v (t+i)^w}
+    rising w t^v * rising v (k+r)^w < rising w k^v * rising v (t+i)^w := by
+  let w := i+v+r
+  let S := {s : ℕ | rising w t^v * rising v (s+r)^w ≤ rising w s^v * rising v (t+i)^w}
+  have existsS : S.Nonempty := (OMA.R_mo_80550_R1.reduction_and_fixed_width.2.2 i v r hv hir).2 t margin
+  refine lt_of_le_of_ne (show sInf S ∈ S from Nat.sInf_mem existsS) ?_
+  rcases scope with hp|rfl|rfl|large
+  · exact coprime_widths rfl hir hv hw hp margin
+  · exact two_inner_width rfl hir hw margin
+  · exact one_left_margin rfl hir hv hw margin
+  · exact fixed_inner_width rfl hir hv large margin
 end OMA.MO80550Widths
 
 open Finset Polynomial
