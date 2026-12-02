@@ -51,3 +51,12 @@ References
     J. Bober, D. Fretwell, G. Martin and T. Wooley, Smooth values of
     polynomials (Theorem 2.1): https://arxiv.org/abs/1710.01970
     Cunningham Project: https://homes.cerias.purdue.edu/~ssw/cun/
+
+Translated polynomial divisors. Translate.lean proves the Wilson bound at
+arbitrarily large n for every polynomial P in Z[X] dividing
+((X+h)^k-1)^t, with h an arbitrary integer, k positive and t nonnegative.
+Apply the binomial theorem above at order 2k and set n=b^(2m)-h. Every
+prime divisor is bounded by b^m, which is at most n for large enough b.
+The sieve independently reproduces the published first arguments 16, 2205
+and 174037 for orders 3, 5 and 7. Both order-11 intervals were replayed
+with the final executable.
