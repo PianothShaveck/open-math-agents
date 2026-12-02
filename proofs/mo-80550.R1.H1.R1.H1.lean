@@ -13,7 +13,7 @@ need only the left margin test, checked in the kernel. Every two-term inner
 interval is excluded as well. With left margin i=1, the necessary
 inequalities 2(r-1)(t+1)<v+1 and 3^r<w*2^r force w<1024 at a
 collision. Two-modulus certificates exclude the 26 surviving triples,
-so this whole class is also settled at every pair of widths. For any remaining collision, the numerator
+so this whole class is also settled at every pair of widths. For arbitrary left margin i, a collision requires w <= max(131071,(4i(4i+3))^2), independently of the inner width and both endpoints. For any remaining collision, the numerator
 of the reduced outer binomial ratio divides lcm(1,...,w)^7; consequently
 s+1 <= 16384*(t+w) and s+1 < 4096*w^2.
 
@@ -973,6 +973,164 @@ private theorem first_binomial (M B n : ℕ) :
         simp only [pow_succ]; nlinarith [Nat.zero_le ((n+1)*B^2*M^n)]
       _ ≤ (M+B)^(n+1)*(M+B) := Nat.mul_le_mul_right _ ih
       _ = _ := (pow_succ ..).symm
+
+
+private theorem scaled_margins {w v i r t : ℕ} (shape : i+v+r=w) (hv : 0<v)
+    (margin : rising w t ^ v < rising v (t+i)^w) :
+    (2*(t+1))^i * (2*(t+i+v+1))^r < (2*(t+i)+v+1)^(i+r) := by
+  let L := rising i t
+  let U := rising v (t+i)
+  let R := rising r (t+i+v)
+  let M := 2*(t+i)+v+1
+  have ho : rising w t=L*U*R := by
+    rw [←shape,rising_add,rising_add]; simp [L,U,R,Nat.add_assoc]
+  have low (z h : ℕ) : (z+1)^h ≤ rising h z := by
+    calc
+      _ = ∏ _j ∈ range h, (z+1) := by simp
+      _ ≤ _ := prod_le_prod (fun _ _ => Nat.zero_le _) (fun j _ => by change z+1≤z+j+1; omega)
+  have hi : (L*R)^v < U^(i+r) := by
+    apply (Nat.mul_lt_mul_right (pow_pos (rising_pos v (t+i)) v)).mp
+    calc
+      (L*R)^v * U^v = (rising w t)^v := by rw [ho,←mul_pow]; ring
+      _ < U^w := margin
+      _ = U^(i+r)*U^v := by rw [←pow_add]; congr 1; omega
+  have hU : 2^v*U ≤ M^v := by
+    apply (Nat.pow_le_pow_iff_left (by decide : 2≠0)).mp
+    calc
+      _ = 4^v * U^2 := by rw [mul_pow,←pow_mul,Nat.mul_comm v 2,pow_mul]; norm_num
+      _ ≤ (M^2)^v := inner_pair v (t+i)
+      _ = _ := by rw [←pow_mul,←pow_mul,Nat.mul_comm 2 v]
+  have hl := (Nat.pow_le_pow_left (Nat.mul_le_mul (low t i) (low (t+i+v) r)) v).trans_lt hi
+  apply (Nat.pow_lt_pow_iff_left hv.ne').mp
+  calc
+    _ = (2^v)^(i+r) * ((t+1)^i*(t+i+v+1)^r)^v := by
+      simp only [mul_pow,pow_add,←pow_mul]; ring
+    _ < (2^v)^(i+r)*U^(i+r) := Nat.mul_lt_mul_of_pos_left hl (by positivity)
+    _ = (2^v*U)^(i+r) := (mul_pow ..).symm
+    _ ≤ (M^v)^(i+r) := Nat.pow_le_pow_left hU _
+    _ = _ := by dsimp [M]; rw [←pow_mul,←pow_mul,Nat.mul_comm v (i+r)]
+
+private theorem margin_block {A B M n k : ℕ} (hn : 0<n)
+    (hk : 0<k) (size : M≤A*2^k)
+    (hfar : n*B<M → A*M+n*A*B ≥ M^2) :
+    M^(n*k+1) ≤ A*(M+B)^(n*k) := by
+  by_cases big : M≤n*B
+  · obtain ⟨j,hj⟩ : ∃ j,n=j+1 := ⟨n-1,by omega⟩
+    have low : 2*M^n ≤ (M+B)^n := calc
+      _ ≤ M^n+n*B*M^j := by
+        have e := Nat.mul_le_mul_right (M^j) big
+        rw [hj] at e ⊢
+        rw [pow_succ]
+        nlinarith
+      _ ≤ _ := by simpa [hj] using first_binomial M B j
+    calc
+      _ = M*(M^n)^k := by rw [pow_succ,pow_mul]; ring
+      _ ≤ (A*2^k)*(M^n)^k := Nat.mul_le_mul_right _ size
+      _ = A*(2*M^n)^k := by rw [mul_pow]; ring
+      _ ≤ A*((M+B)^n)^k := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left low _)
+      _ = _ := by rw [pow_mul]
+  · have small := hfar (by omega)
+    have nn : n≤n*k := by simpa using Nat.mul_le_mul_left n (show 1≤k by omega)
+    obtain ⟨j,hj⟩ : ∃ j,n*k=j+1 := ⟨n*k-1,by omega⟩
+    have hmul := Nat.mul_le_mul_right (A*B) nn
+    have small' : M^2 ≤ A*M+(n*k)*A*B := by nlinarith
+    have h := Nat.mul_le_mul_right (M^j) small'
+    calc
+      _ = M^2*M^j := by rw [hj,pow_succ,pow_succ]; ring
+      _ ≤ _ := h
+      _ = A*(M^(n*k)+(n*k)*B*M^j) := by rw [hj,pow_succ]; ring
+      _ ≤ _ := Nat.mul_le_mul_left _ (by simpa [hj] using first_binomial M B j)
+
+/-- Every collision has bounded outer width at each fixed left margin.
+The bound couples the left gap to the binary logarithm, independently
+of both endpoints and the inner width. -/
+theorem fixed_margin_width {w v i r t s : ℕ} (shape : i+v+r=w) (hir : i<r) (hv : 0<v)
+    (margin : rising w t ^ v < rising v (t+i)^w)
+    (eq : rising w t ^ v * rising v (s+r)^w = rising w s ^ v * rising v (t+i)^w) :
+    let k := Nat.log 2 w + 1
+    r < 2*(2*i+1)*i*k ∧ w ≤ 4*i*(4*i+3)*k^2 := by
+  let A := 2*(t+1)
+  let B := v+1
+  let M := 2*(t+i)+v+1
+  let C := 2*i+1
+  let n := 2*C
+  let k := Nat.log 2 w+1
+  have hw : 0<w := by omega
+  have hn : 0<n := by dsimp [n,C]; omega
+  have hk : 0<k := Nat.zero_lt_succ _
+  have gap : M≤A+C*B := by dsimp [M,A,C,B]; nlinarith
+  have wh : w<2^k := Nat.lt_pow_succ_log_self (by decide) w
+  have ma : M≤A*w := by dsimp [M,A]; rw [←shape]; nlinarith
+  have size : M≤A*2^k := ma.trans (Nat.mul_le_mul_left _ wh.le)
+  have near (small : n*B<M) : M^2≤A*M+n*A*B := by
+    have half : M ≤ 2*A := by dsimp [n] at small; nlinarith
+    have e1 := Nat.mul_le_mul_right M gap
+    have e2 := Nat.mul_le_mul_right (C*B) half
+    dsimp [n]; nlinarith
+  have block := margin_block hn hk size near
+  have strict := scaled_margins shape hv margin
+  change A^i*(2*(t+i+v+1))^r < M^(i+r) at strict
+  have eb : 2*(t+i+v+1)=M+B := by dsimp [M,B]; omega
+  rw [eb] at strict
+  have hr : r<n*k*i := by
+    by_contra! h
+    obtain ⟨z,hz⟩ := Nat.exists_eq_add_of_le h
+    have b := Nat.pow_le_pow_left block i
+    have bb := Nat.mul_le_mul b (Nat.pow_le_pow_left (Nat.le_add_right M B) z)
+    apply (not_lt_of_ge (show M^(i+r) ≤ A^i*(M+B)^r from ?_)) strict
+    calc
+      _ = (M^(n*k+1))^i * M^z := by rw [←pow_mul,←pow_add,hz]; congr 1; ring
+      _ ≤ _ := bb
+      _ = _ := by rw [mul_pow,←pow_mul,hz,pow_add]; ring
+  have div : w.gcd v ∣ i+r := by
+    simpa only [show w-v=i+r by omega] using Nat.dvd_sub (Nat.gcd_dvd_left w v) (Nat.gcd_dvd_right w v)
+  have g : w.gcd v ≤ i+r := Nat.le_of_dvd (by omega) div
+  have ne := reduced_width_necessary shape hir hv margin eq
+  have hi : 2^(w/w.gcd v)<2^(k*4) := calc
+    _ ≤ 4*2^(w/w.gcd v) := by omega
+    _ < w^4 := ne
+    _ < (2^k)^4 := Nat.pow_lt_pow_left wh (by decide)
+    _ = _ := (pow_mul ..).symm
+  have W := (Nat.pow_lt_pow_iff_right (by decide : 1<2)).mp hi
+  have ik : i ≤ i*k := by simpa using Nat.mul_le_mul_left i (show 1≤k by omega)
+  refine ⟨by dsimp [n,C] at hr; change r<2*(2*i+1)*i*k; nlinarith,?_⟩
+  change w≤4*i*(4*i+3)*k^2
+  calc
+    _ = (w/w.gcd v)*(w.gcd v) := (Nat.div_mul_cancel (Nat.gcd_dvd_left ..)).symm
+    _ ≤ (k*4)*(i*k+n*k*i) := Nat.mul_le_mul W.le (by omega)
+    _ = _ := by dsimp [n,C]; ring
+
+private theorem fourth_log_cut {j : ℕ} (hj : 17≤j) : (j+1)^4≤2^j := by
+  induction j,hj using Nat.le_induction with
+  | base => decide
+  | succ j hj ih =>
+    have step : (j+1+1)^4 ≤ 2*(j+1)^4 := by
+      obtain ⟨d,rfl⟩ := Nat.exists_eq_add_of_le hj
+      nlinarith [Nat.zero_le (d^4),Nat.zero_le (d^3),Nat.zero_le (d^2)]
+    simpa [pow_succ 2 j, Nat.mul_comm] using step.trans (Nat.mul_le_mul_left 2 ih)
+
+/-- A polynomial cutoff for the entire left-margin family. The constant
+131071 handles the small binary-logarithm range. -/
+theorem polynomial_margin_cutoff {w v i r t s : ℕ} (shape : i+v+r=w) (hir : i<r) (hv : 0<v)
+    (margin : rising w t ^ v < rising v (t+i)^w)
+    (eq : rising w t ^ v * rising v (s+r)^w = rising w s ^ v * rising v (t+i)^w) :
+    w ≤ max 131071 ((4*i*(4*i+3))^2) := by
+  let j := Nat.log 2 w
+  let C := 4*i*(4*i+3)
+  have bound : w≤C*(j+1)^2 := (fixed_margin_width shape hir hv margin eq).2
+  by_cases hj : 17≤j
+  · have cut := fourth_log_cut hj
+    have low : 2^j≤w := Nat.pow_log_le_self 2 (by omega)
+    have h := Nat.pow_le_pow_left bound 2
+    have h' : w^2≤C^2*w := calc
+      _ ≤ (C*(j+1)^2)^2 := h
+      _ = C^2*(j+1)^4 := by ring
+      _ ≤ _ := Nat.mul_le_mul_left _ (cut.trans low)
+    rw [pow_two] at h'
+    exact (Nat.le_of_mul_le_mul_right h' (by omega)).trans (le_max_right ..)
+  · have wh : w<2^(j+1) := Nat.lt_pow_succ_log_self (by decide) w
+    have hi := Nat.pow_le_pow_right (by decide : 0<2) (show j+1≤17 by omega)
+    exact (show w≤131071 by norm_num at hi; omega).trans (le_max_left ..)
 
 private theorem left_scaled_margin {w v r t : ℕ} (shape : 1+v+r=w) (hv : 0<v)
     (margin : rising w t ^ v < rising v (t+1)^w) :
