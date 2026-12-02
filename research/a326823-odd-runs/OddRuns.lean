@@ -33,7 +33,7 @@ private theorem near_double (n : ℕ) :
   change t ≤ 2*r ∧ 2*r^2 ≤ t^2+2*r ∧ t^2 ≤ 2*r^2+4*r
   exact ⟨ht, by omega, by omega⟩
 
-private theorem double_band (n : ℕ) :
+theorem double_band (n : ℕ) :
     let r := ceilingRoot n
     let m := n + r^2
     let u := m + (ceilingRoot m)^2
@@ -62,7 +62,7 @@ private theorem double_band (n : ℕ) :
   dsimp [r,ceilingRoot] at *
   omega
 
-private theorem sqrt_two_obstruction (t r : ℕ) (hr : 0 < r) : t^2 ≠ 2*r^2 := by
+theorem sqrt_two_obstruction (t r : ℕ) (hr : 0 < r) : t^2 ≠ 2*r^2 := by
   intro heq
   have ht : t % 2 = 0 := by
     have e := congrArg (· % 2) heq
