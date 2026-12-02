@@ -157,6 +157,12 @@ theorem cubic_scale_attained (lower : ℕ) :
   have h := Nat.mul_le_mul_left n (show n.sqrt ≤ 168*W by omega)
   nlinarith only [h,big]
 
+theorem iterate_height_bound (n i : ℕ) :
+    f^[i] n ≤ 2^i*(n+4*n.sqrt+7) := by
+  have h := height_weight n i
+  unfold weight at h
+  omega
+
 #print axioms cubic_scale_upper
 #print axioms cubic_scale_attained
 end SquareBands
