@@ -42,8 +42,12 @@ all H+1 orbits hit the same integer floor(n/2^h) in at most 2h actual iterations
 
 In particular, for 1 ≤ H ≤ log X choose 2^h comparable to log X and M rounded up to X/2^h. An absolute constant times X(H+loglog X)/log X bounds the possible failures among n < X. For **every** H=o(log X), a proportion tending to one of the sliding windows has all its orbits coalescing within O(loglog X) iterations. The common integer is prescribed explicitly from n and h.
 
+## Run lengths and first jumps
+
+Among maximal constant-anchor runs, a fraction tending to one quarter have length one, one eighth have length two, and one sixteenth have length four. Every fixed non-power-of-two length has limiting fraction zero. A second result counts starts that reach an odd prime within the first d binary deletions. The proportion in [X,2X) is asymptotic to (d+1)/log X whenever d=o(log X), including fixed d. In particular a positive proportion of starts make a first prime jump past n^(2−δ), for any fixed 0<δ<1. [Exact finite statements and proofs of the asymptotics](AnchorStatistics.md)
+
 ## Reproduction and credits
 
 The single file A339991.lean imports mathlib and the upstream statement module OMAStatements.S_oeis_a339991. With the module and the project's pinned mathlib on LEAN_PATH, run "lean -j1 -M 7000 -DwarningAsError=true A339991.lean" under Lean 4.33.1. The axiom audit is in verification.log. The numerical cross-check builds with "g++ -O2 -std=c++17 boundaries.cpp -o boundaries" and runs with "./boundaries 33554432".
 
-Ya-Ping Lu posed the iteration. @ordinarybob gave the binary prime-prefix reduction in PR #135319. The certified prime cycle used here as an application is a later result. The proofs here study the inverse orbits and local coalescence. The exact-cycle certificate is maintained separately. [OEIS A339991](https://oeis.org/A339991) · [Prime-prefix reduction](https://github.com/lefttosolve2/open-math-agents/pull/135319)
+Ya-Ping Lu posed the iteration. @ordinarybob gave the binary prime-prefix reduction in PR #135319. The certified prime cycle used here as an application is a later result. The proofs here study the inverse orbits and local coalescence. The exact-cycle certificate is maintained separately. The counterexample was recorded in Desk note #1116878. [OEIS A339991](https://oeis.org/A339991) · [Prime-prefix reduction](https://github.com/lefttosolve2/open-math-agents/pull/135319)

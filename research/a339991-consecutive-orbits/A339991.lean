@@ -1049,3 +1049,97 @@ theorem outside_windowCuts {M H h n : ℕ} (limit : n < 2^h*M)
 end A339991Runs
 #print axioms A339991Runs.outside_windowCuts
 #print axioms A339991Runs.windowCuts_count
+
+namespace A339991Runs
+
+/-- All starts in a finite window have the same anchor exactly when it
+contains no adjacent pair with a different anchor. -/
+theorem constant_window (n H : ℕ) :
+    (∀ x ∈ Finset.Icc n (n+H), anchor x=anchor n) ↔
+    ∀ j < H, anchor (n+j)=anchor (n+j+1) := by
+  constructor
+  · intro same j hj
+    exact (same _ (Finset.mem_Icc.mpr ⟨by omega,by omega⟩)).trans
+      (same _ (Finset.mem_Icc.mpr ⟨by omega,by omega⟩)).symm
+  · intro edges x hx
+    obtain ⟨lo,hi⟩ := Finset.mem_Icc.mp hx
+    have chain : ∀ j ≤ H, anchor (n+j)=anchor n := by
+      intro j
+      induction j with
+      | zero => simp
+      | succ j ih =>
+        intro h
+        exact (edges j (by omega)).symm.trans (ih (by omega))
+    simpa [show n+(x-n)=x by omega] using chain (x-n) (by omega)
+
+/-- Exact prime parametrization of every window containing an anchor change. -/
+theorem nonconstant_window (n H : ℕ) :
+    (∃ x ∈ Finset.Icc n (n+H), anchor x ≠ anchor n) ↔
+      ∃ j < H, ∃ k p : ℕ, Odd p ∧ p.Prime ∧
+        (n+j+1=2^k*p ∨ n+j+1=2^k*(p+1)) := by
+  classical
+  have eq := not_congr (constant_window n H)
+  push Not at eq
+  constructor
+  · intro h
+    obtain ⟨j,hj,hcut⟩ := eq.mp h
+    exact ⟨j,hj,(anchor_boundary _).mp hcut⟩
+  · rintro ⟨j,hj,h⟩
+    exact eq.mpr ⟨j,hj,(anchor_boundary _).mpr h⟩
+
+end A339991Runs
+#print axioms A339991Runs.nonconstant_window
+
+namespace A339991Runs
+open OMA.S_oeis_a339991 (f)
+open A339991Lifting (Reaches)
+
+theorem anchor_parent_le (n : ℕ) : anchor (n/2) ≤ anchor n := by
+  by_cases e : n%2=0
+  · have eq : n=2*(n/2) := by omega
+    exact le_of_eq (by conv_rhs => rw [eq,anchor_even])
+  · let d := n/2
+    have eq : n=2*d+1 := by dsimp [d]; omega
+    change anchor d ≤ anchor n
+    rw [eq,anchor_odd]
+    split_ifs
+    · have := anchor_le d; omega
+    · rfl
+
+theorem anchor_prefix_le (n h : ℕ) : anchor (n/2^h) ≤ anchor n := by
+  induction h with
+  | zero => simp
+  | succ h ih =>
+    rw [pow_succ,←Nat.div_div_eq_div_mul]
+    exact (anchor_parent_le _).trans ih
+
+theorem anchor_is_prime (n : ℕ) : anchor n=0 ∨ Odd (anchor n) ∧ (anchor n).Prime := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    rw [anchor]
+    split_ifs with small prime
+    · exact .inl rfl
+    · exact .inr ⟨⟨n/2,by omega⟩,prime.2⟩
+    · exact ih (n/2) (by omega)
+
+/-- A large odd-prime binary prefix forces a jump at least as large as
+the square of that prefix minus one, even if a larger prime is met first. -/
+theorem prefix_excursion (n h : ℕ) (odd : Odd (n/2^h)) (hp : (n/2^h).Prime) :
+    ∃ m, Reaches n m ∧ (n/2^h)^2-1 ≤ m := by
+  let p := n/2^h
+  have large : 1<p := hp.one_lt
+  obtain ⟨j,hj⟩ := odd
+  have self : anchor p=p := by
+    rw [anchor,if_neg (by omega),if_pos ⟨by dsimp [p]; omega,hp⟩]
+  have bound : p ≤ anchor n := self ▸ anchor_prefix_le n h
+  obtain zero|⟨oddA,primeA⟩ := anchor_is_prime n
+  · omega
+  have neven : ¬ Even (anchor n) := by
+    obtain ⟨a,ha⟩ := oddA
+    rintro ⟨b,hb⟩; omega
+  have jump : f (anchor n)=(anchor n)^2-1 := by simp [f,neven,primeA]
+  exact ⟨_,(reaches_anchor n).trans (show Reaches (anchor n) ((anchor n)^2-1) from ⟨1,jump⟩),
+    Nat.sub_le_sub_right (Nat.pow_le_pow_left bound _) 1⟩
+
+end A339991Runs
+#print axioms A339991Runs.prefix_excursion
