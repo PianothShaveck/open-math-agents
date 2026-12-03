@@ -1,0 +1,5 @@
+9592 consecutive-prime intervals for p <= 100000; largest offset to first prime 151
+start 15, first difference 188, terms 15 203 391 579 767 955
+start 21, first difference 1174, terms 21 1195 2369 3543 4717 5891
+start 33, first difference 1022, terms 33 1055 2077 3099 4121 5143
+start 39, first difference 166, terms 39 205 371 537 703 869
