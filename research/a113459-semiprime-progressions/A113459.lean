@@ -807,3 +807,31 @@ theorem bad_square_interval {n s d : ℕ} (hn : 1 < n) (hns : n ≤ s)
 
 end A113459Gaps
 #print axioms A113459Gaps.bad_square_interval
+
+
+namespace A113459Gaps
+open OMA.S_oeis_a113459
+open OMA.R_oeis_a113459_R2
+
+/-- A start below the next prime forces the forward prime gap to exceed 3√n. -/
+theorem short_gap_obstruction {n s : ℕ} (hn : 1 < n) (start : Begins n s)
+    (miss : s < leastPrimeGe n) : 9*n < (leastPrimeGe n - n)^2 := by
+  obtain ⟨hs,d,hd,equal⟩ := start
+  have hns := length_le_start hs hd equal
+  obtain ⟨q,hq,hnq,hq2⟩ := Nat.exists_prime_lt_and_le_two_mul n (by omega)
+  have least : leastPrimeGe n ≤ q := Nat.sInf_le (s := {z : ℕ | z.Prime ∧ n ≤ z}) ⟨hq,hnq.le⟩
+  have np : ¬ IsPrimePow s := by
+    intro pp
+    obtain ⟨p,k,hp,hk,rfl⟩ := (isPrimePow_nat_iff s).mp pp
+    have length := base_bound hp hk.ne' hd equal
+    have lp : leastPrimeGe n ≤ p := Nat.sInf_le (s := {z : ℕ | z.Prime ∧ n ≤ z}) ⟨hp,length⟩
+    have divisor := Nat.le_of_dvd (pow_pos hp.pos k) (dvd_pow_self p hk.ne')
+    omega
+  have cop := step_coprime hs hd (show s < 2*n by omega) equal
+  obtain ⟨p,_,_,_,_,_,length,gap,_,_⟩ := bad_square_interval hn hns miss np hd cop equal
+  have h := length.trans (Nat.mul_le_mul_left p (show p-1 ≤ p by omega))
+  have g : 3*p < leastPrimeGe n - n := by omega
+  have sq := Nat.mul_self_lt_mul_self g
+  nlinarith
+end A113459Gaps
+#print axioms A113459Gaps.short_gap_obstruction

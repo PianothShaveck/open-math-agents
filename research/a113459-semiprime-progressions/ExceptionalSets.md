@@ -8,7 +8,7 @@ Independently, the number of distinct such starts s ≤ X, allowing all lengths,
 
 ## The arithmetic obstruction
 
-Write s for a start below P(n). The pointwise argument in the OMA reduction gives n ≤ s < P(n) ≤ 2n, a common difference coprime to s, and a start which is not a prime power. The semiprime obstruction gives s = pq with primes p < q. The elementary divisibility test gives n ≤ p(p−1). If p = 2 then n = 2 and the interval [n,s] contains 2, a contradiction. Both primes are therefore odd, so q ≥ p+2. The interval [n,s] contains no prime and includes every integer strictly between p² and (p+1)². Its length is at least 3p. Lean checks precisely these implications in bad_square_interval. [Formal proof](A113459.lean) · [Audit](verification.log)
+Write s for a start below P(n). The pointwise argument in the OMA reduction gives n ≤ s < P(n) ≤ 2n, a common difference coprime to s, and a start which is not a prime power. The semiprime obstruction gives s = pq with primes p < q. The elementary divisibility test gives n ≤ p(p−1). If p = 2 then n = 2 and the interval [n,s] contains 2, a contradiction. Both primes are therefore odd, so q ≥ p+2. The interval [n,s] contains no prime and includes every integer strictly between p² and (p+1)². Its length is at least 3p. Lean checks these implications in bad_square_interval. The theorem short_gap_obstruction takes only 1 < n and a progression starting below P(n), and gives the directly testable inequality 9n < (P(n)−n)². Thus whenever the next prime is within 3√n, every progression of length n starts at least at P(n). [Formal proof](A113459.lean) · [Audit](verification.log)
 
 ## Counting the exceptional lengths and starts
 

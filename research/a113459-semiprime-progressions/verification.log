@@ -11,3 +11,4 @@
 'A113459Gaps.H2_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A113459Gaps.wasserman_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A113459Gaps.bad_square_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113459Gaps.short_gap_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
