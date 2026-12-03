@@ -1,0 +1,1 @@
+'A339991.OriginalPeriod.first_return' depends on axioms: [propext, Classical.choice, Quot.sound]

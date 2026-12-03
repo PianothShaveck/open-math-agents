@@ -11,7 +11,7 @@ Both numbers are prime. The first prime encountered while repeatedly halving \(p
 
 | Sequence | Starting value | Consequence |
 |---|---|---|
-| [A339991](https://oeis.org/A339991) | \(p\) | The original map returns to \(p\) after 10308 steps, always above one, so \(a(p)=-1\). |
+| [A339991](https://oeis.org/A339991) | \(p\) | The original map has first positive return time 10308, always above one, so \(a(p)=-1\). [Lean proof of minimality](OriginalPeriod.lean) |
 | [A346136](https://oeis.org/A346136) | Prime number \(p\), at sequence index \(\pi(p)\) | The elementary step in the [OMA statement](https://lefttosolve.com/p/oeis-a346136) takes 2087 steps to reach \(q\) and 4816 to return. Its first positive return time is 6903. The trajectory never reaches a value at most 2, so the proposed stopping time is undefined at this index. |
 | [A346063](https://oeis.org/A346063) | \(\pi(p)\) | The prime-index map swaps \(\pi(p)\) and \(\pi(q)\). These are distinct and greater than 1. This refutes the conjecture that every orbit reaches index 1. |
 
