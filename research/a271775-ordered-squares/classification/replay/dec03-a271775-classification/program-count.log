@@ -1,0 +1,2 @@
+'OrderedFourSquares.programEquiv' depends on axioms: [propext, Quot.sound]
+'OrderedFourSquares.extra_scale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

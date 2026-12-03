@@ -1,0 +1,89 @@
+Ordered four-square representations with square difference for every odd integer
+3 December 2026
+
+Theorem. For every odd positive integer n there are nonnegative integers
+x,y,z,w with x >= y >= z, w >= z, n=x^2+y^2+z^2+w^2, and x-y a square.
+Together with good_even in Even.lean (including zero), this gives the
+existence assertion in Zhi-Wei Sun's A271775, in the ordering as written.
+The uniqueness clause in the OEIS comment is addressed separately.
+
+1. The construction. Choose d >= 0 and put M=2n-d^4. If d is even,
+M is 2 or 6 mod 8; if d is odd it is 1 or 5 mod 8. Whenever M>0,
+Legendre's three-square theorem gives a nonnegative triple of norm M.
+Exactly one of its coordinates, called A, has the parity of d, by
+squares modulo 4. Call the other two B,C, with C<=B. If another triple
+A',B',C' of that norm and these coordinate parities satisfies
+
+                   A' - |B'-C'| >= d^2,
+
+the required tuple is ((A'+d^2)/2,(A'-d^2)/2,|B'-C'|/2,(B'+C')/2).
+The parity conditions make the coordinates integral, and this margin
+gives all their required inequalities. Its squared norm is n.
+
+2. The rational rotations. A matrix R for an odd denominator q is
+admissible on an integer triple v if all the coordinates of Rv are
+divisible by q. Every matrix used below has R^t R=q^2 I and is the
+identity modulo 2. Thus |Rv|/q (absolute values coordinatewise)
+has the same squared norm and coordinate parities as v. Write
+J(u)=|u_1|-||u_2|-|u_3||, and H=max(A,B) for v=(A,B,C).
+
+Lemma. For q=231=3*7*11, if -M is a nonzero square at each of 3,7,11,
+there is an admissible matrix R with 5 J(Rv) >= 231 H.
+
+Here is a finite integer certificate proof. Normalize H to one; the
+directions form three closed triangles, according as A>=B>=C,
+B>=A>=C or B>=C>=A. On a triangle it is sufficient that the same
+matrix and the same signs s,t in {-1,1} satisfy at all three vertices
+
+              5(s (Rv)_1 +/- ((Rv)_2+t(Rv)_3)) >= 231 H
+
+for both choices of +/-. These are linear inequalities on each face.
+The condition implies the claimed margin because
+min(|u_2+u_3|,|u_2-u_3|)=||u_2|-|u_3||. The case H=0 is immediate.
+The certificate subdivides by lines joining edge midpoints until this
+test succeeds for every residue type. It uses 36 closed triangles of
+depth at most 3. At p=3,7,11 the admissibility of R depends only on
+the projective class of v mod p: the split condition excludes the
+zero vector and nonzero scalar multiples have identical vanishing
+tests. Normalize the first nonzero coordinate to one. The three
+lists have sizes 6,28,66. Checking all 11088 products of classes
+accounts for every v. A chosen R satisfies all three divisibility
+tests, hence is admissible modulo 231 by coprimality. The independent
+integer verifier verify_cells.py checks the triangles, all matrices
+and all products. No assumption on distribution of three-square
+representations is used.
+
+For q=9 we need the simpler free-scaling fact: for any such v one of
+the matrices T of norm scale 9 satisfies 5 J(Tv)>=9 H. The output
+here is |Tv| without division, of squared norm 81 times that of v.
+The same integer verifier checks the three closed faces by subdivision.
+
+3. Choosing d. If n=0,1 mod 3, a finite check on n modulo 231 gives
+some 0<=d<=57 with d^4-2n a nonzero square mod each of 3,7,11.
+If n=2 mod 3, a check modulo 81 gives some 0<=d<=40 with d^4=2n
+modulo 81. Use the least such d in both branches. In the first branch
+apply the lemma to a three-square representation of M. In the second
+apply Legendre to M/81, which has the same admissible residue mod 8
+as M, then use the free scale-9 matrices. In either branch the resulting
+triple has margin >= sqrt(M)/(5 sqrt(3)), since H is at least the
+Euclidean norm of the input divided by sqrt(3). Thus n>=38 d^4
+implies M>=75 d^4 and the margin in section 1. When d=0 the argument
+also applies to every positive n in its classes.
+
+4. The finite complement. Enumerate each relevant odd residue
+progression modulo 231 or 81 up to the strict inequality n<38 d^4.
+There are 6,479,257 such n; the largest is 401,127,967. finish_odd.cpp
+finds a tuple for each and checks its norm, ordering, nonnegativity
+and square difference directly by integer arithmetic. The auxiliary
+square-root estimate is corrected by integer inequalities. The
+pair lookup is only a way of finding actual witnesses. Exhaustion of
+the progressions follows from their first positive odd element and
+step twice the modulus. This completes the proof.
+
+Attribution. Zhi-Wei Sun posed the original conjecture. The ternary
+existence input is the Gauss-Legendre theorem. We use the OMA Legendre
+formalization credited in LegendreThreeSquares.lean. The first six
+sections of the local OEIS audit discuss the different tuple ordering
+in the posted program. The proof here resolves positivity under the
+written ordering; its geometric and finite certificates are exact
+computer-assisted proofs. A full Lean replay is a separate deliverable.
