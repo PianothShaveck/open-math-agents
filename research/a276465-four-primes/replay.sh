@@ -29,7 +29,7 @@ compile() {
     local source="$here/$module.lean" target="$build/$module.olean" scratch
     if [[ -v results[$module] ]]; then return "${results[$module]}"; fi
     if [[ "$module" == DivisorDecimalScreen ]]; then
-        source="$here/../dec03-sol-ricerca/$module.lean"
+        source="$here/$module.lean"
         if [[ .lake/build/lib/lean/OMAStatements/S_oeis_a276465.olean -nt "$target" ]]; then stale=1; fi
     fi
     if [[ ! -f "$source" ]]; then
