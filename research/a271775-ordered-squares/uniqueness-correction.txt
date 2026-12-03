@@ -1,0 +1,56 @@
+Ordered representations in OEIS A271775, 3 December 2026
+
+The definition specifies x >= y >= z and w >= z, x-y a square. Under
+this ordering, 46 has exactly one representation:
+
+                  (x,y,z,w) = (5,4,1,2).
+
+Indeed the only unordered decompositions of 46 into four nonnegative
+squares have multisets of roots {6,3,1,0} and {5,4,2,1}. In the first,
+the only pair with square difference is (1,0); neither remaining root
+can be z <= 0. In the second the pairs with square difference are
+(5,4), (5,1) and (2,1). Only (5,4) admits z <= y among the remaining
+roots, and z <= w then gives (z,w)=(1,2). This contradicts the "only
+for" list in OEIS comment (i). The existence claim is consistent with
+this example. The Lean target OMA.S_oeis_a271775.main only asks for
+existence.
+
+The posted Mathematica code tests y >= z, x >= y and whether the
+remainder is a square. Its upper bound z <= sqrt(n/4) is necessary
+for z <= min(x,y,w), but leaves open w < z. At n=46 the loop counts
+both (5,4,1,2) and (5,4,2,1). The first discrepancy already occurs
+at n=6: (1,1,0,2) and (2,1,0,1) are valid, while (2,1,1,0) fails
+z <= w. The published loop and b-file both give 3 for this n.
+Adding the test n-x^2-y^2-z^2 >= z^2 to the If in the Mathematica
+loop enforces the missing inequality. All valid tuples satisfy its
+other loop limits, since x >= y >= z <= w.
+
+Two independent counts, one over the ordered quadruples and one over
+ternary coordinates, agree for every n through 12000. A translation
+of the published loop reproduces all 10001 b-file entries exactly.
+Relative to the written definition 9886 entries differ. See
+compare_oeis.py, check_growth.py and b271775-ordered.txt.
+
+Prior observation: @Interne52105110 explicitly identified the missing
+z <= w check and the discrepancy at n=6 in the OMA formalization,
+https://github.com/lefttosolve2/open-math-agents/pull/59916 .
+The counterexamples to the uniqueness clause, their propagation and
+the full b-file comparison are the additional results recorded here.
+
+The missing examples extend to infinite families. For even n, a tuple
+at 16n has four coordinates divisible by 4, by applying the four-square
+test modulo 8 twice. Dividing by 4 preserves the ordering and square
+gap, inversely to multiplication by 4; hence a(16n)=a(n). Besides
+46, two further even seeds have unique tuples:
+
+              248: (12,8,2,6)      376: (14,10,4,8).
+
+Consequently 46*16^k, 248*16^k and 376*16^k are omitted for every k>=0.
+Their odd parts are respectively 23, 31 and 47. For the third family
+the OEIS list has the isolated odd index 47 only. These three orbits
+need not exhaust all missing cases. The growth estimate in
+odd-core-growth.txt bounds the odd parts of all uniqueness cases.
+
+Source of definition, original program and conjecture: Zhi-Wei Sun,
+OEIS A271775, https://oeis.org/A271775 and https://oeis.org/A271775/internal .
+Numerical source for the comparison: https://oeis.org/A271775/b271775.txt .

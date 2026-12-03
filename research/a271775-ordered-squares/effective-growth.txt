@@ -1,0 +1,114 @@
+A271775 on the odd integers: effective growth with exponent 3/4
+
+Write a(n) for Sun's number of ordered tuples of nonnegative integers
+x>=y>=z<=w with sum of squares n and x-y a square. For every eps>0,
+there are effective positive constants c_eps, C_eps, N_eps such that
+
+       c_eps n^(3/4-eps) <= a(n) <= C_eps n^(3/4+eps)
+
+for every odd n >= N_eps. In fact there is one parity of d, independent
+of n (for a fixed eps), for which every 0<=d<=(n/10000)^(1/4) of that
+parity occurs as x-y=d^2 with >>_eps n^(1/2-eps) distinct tuples.
+We do not compute N_eps here. The finite interval needed for the
+universal OMA statement has not been certified.
+
+1. A fixed polynomial detects well-shaped triangles
+
+On the unit sphere with coordinates X,Y,Z put
+    H=1-2(X^4+Y^4+Z^4),  F=X^2 Y^2 Z^2 (H-1/22).
+The normalized spherical mean of F is 1/2310. Indeed the mean of
+X^2 Y^2 Z^2 is 1/105. Weighting by this monomial changes the
+Dirichlet parameters of (X^2,Y^2,Z^2) from (1/2,1/2,1/2) to
+(3/2,3/2,3/2), under which the mean of X^4+Y^4+Z^4 is 5/11.
+Equivalently both integrals follow from the even monomial moments
+prod (2a_i-1)!! / (2 sum a_i +1)!!.
+
+For A=|X|,B=|Y|,C=|Z|, the Heron product
+   (A+B+C)(-A+B+C)(A-B+C)(A+B-C)
+is H. If F>0, H>1/22; all triangle inequalities are strict, since at
+most one triangle slack can be negative. Every factor is at most sqrt(3).
+Every slack therefore exceeds 1/(66 sqrt(3)) > 1/120. All permutations
+of coordinates have the same guarantee. Also F<=1.
+
+2. The weighted error is effective
+
+Write r3(M) for the total number of signed, ordered triples of squared
+norm M. Decompose the restriction of F to the sphere into its mean and
+a fixed finite sum of even spherical harmonics of degrees 2 through 10.
+For each nonconstant harmonic of degree l, the homogeneous harmonic
+theta series of Z^3 is a cusp form of weight l+3/2 and level 4. For
+M=1,2 mod 4 write M=t f^2, t squarefree, f odd. Apply Waibel, Theorem 1,
+with N=4, v=1, w=f and k=2l+3. Use Cauchy-Schwarz for the fixed theta
+form in that theorem's orthonormal basis. After taking the square root
+and dividing by M^(l/2) for the unit sphere, its contribution is
+
+    O_eps(M^(1/4+eps) (1+t^(3/14))) = O_eps(M^(13/28+eps)).
+
+Here gcd(M,4)<=2. There are no unary-theta exceptions at these weights.
+The constant comes from the fixed cusp forms and the coefficient bound,
+not a class-number lower bound. Waibel's proof of Theorem 1 (sections
+2-3) uses effective Petersson/Kloosterman estimates and counts auxiliary
+primes in an ordinary dyadic interval avoiding divisors of 2MN. For the
+fixed theta forms, a Petersson norm upper bound can be computed on the
+finitely many cusp domains from their Gaussian series and Poisson
+summation at the cusps. This gives
+
+    sum_{||x||^2=M} F(x/sqrt M) = r3(M)/2310 + O_eps(M^(13/28+eps)).
+
+3. Avoiding the one possibly exceptional field
+
+For M=t f^2=1,2 mod 4, D=-4t is fundamental. The Gauss three-squares
+formula r3(M)=12 H(4M) in terms of the Hurwitz class number includes
+the primitive order of discriminant D f^2 with positive weight >=1/3.
+The order class number formula gives
+   h(D f^2) = h(D) f prod_{p|f}(1-chi_D(p)/p) / unit_index,
+where unit_index<=3. For each eta>0 the product is >>_eta f^(-eta)
+effectively: use (1-1/p)>=p^(-eta) for all sufficiently large p, and
+account for the remaining finite primes once. By Tatuzawa's Theorem 1
+and Dirichlet's class number formula, h(D) >>_eta |D|^(1/2-eta)
+effectively away from at most one fundamental discriminant D*. Thus
+r3(M) >>_eta M^(1/2-eta) for all these nonexceptional M. Choose both
+eta and the epsilon in section 2 small enough that their sum is <1/28,
+and eta at most the desired loss in the final exponent. Beyond an
+effective threshold the sum in section 2 is >=r3(M)/4620. As F<=1 and
+F<=0 outside its positive set, there are at least r3(M)/4620 good triples.
+
+For odd n and M=2n-d^4, if d is even then M=2 mod 4 and v2(D)=3.
+If d is odd then M=1 mod 4 and v2(D)=2. The two families of fields are
+disjoint for *every* odd n. Whichever v2(D*) might be, one full parity
+of d avoids it for all n. The numerical size or identity of D* is
+unnecessary to bound the threshold. In particular at least one of the
+two fixed gaps 0 or 1 works for every sufficiently large odd n, with an
+effective threshold shared by both alternatives.
+
+4. From triples to ordered representations
+
+For 10000 d^4<=n one has M>14400 d^4 (also M>0). Choose a good triple,
+take absolute values, select the unique coordinate A having the parity
+of d, and sort the others B>=C. The parity assertion follows by taking
+squares modulo 4. The margin A-(B-C)>sqrt(M)/120 >= d^2 gives
+   x=(A+d^2)/2, y=(A-d^2)/2, z=(B-C)/2, w=(B+C)/2.
+This is an ordered tuple of squared norm (M+d^4)/2=n. For fixed d the
+map has fibers of size <=48 by sign and permutation, since the four
+coordinates recover A=x+y, B=w+z and C=w-z. Each of the >>n^(1/4)
+admissible d's in the nonexceptional parity hence contributes
+>>_eta n^(1/2-eta) distinct tuples, and gaps separate different d's.
+
+Conversely d<=n^(1/4) and each tuple yields a triple of norm 2n-d^4,
+by the same inverse transformation. The elementary bound
+r3(M) <<_eps M^(1/2+eps) follows by fixing one coordinate and using
+r2(h)<=4 tau(h) for h>0, treating h=0 separately. This proves the
+matching upper exponent.
+
+Sources and scope. Sun's sequence and ordering: https://oeis.org/A271775 .
+The local even and two odd residue-class proofs from this project are
+separate kernel-certified results. This argument is a written proof.
+The fixed harmonic theta construction is described in sec. 8.1 of
+https://www.epfl.ch/labs/tan/wp-content/uploads/2018/10/SPE-Chap1.pdf .
+Waibel, Fourier coefficients of half-integral weight cusp forms and
+Waring's problem, Theorem 1: https://arxiv.org/abs/1706.09320 .
+Tatuzawa, On a theorem of Siegel, Theorem 1:
+https://www.jstage.jst.go.jp/article/jjm1924/21/0/21_0_163/_pdf/-char/en .
+For the Gauss formula: Cormac O'Sullivan, Topographs for binary quadratic
+forms and class numbers, Theorem 5.4:
+https://fsw01.bcc.cuny.edu/cormac.osullivan/Research/topographs-revised.pdf .

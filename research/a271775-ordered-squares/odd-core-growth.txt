@@ -1,0 +1,118 @@
+A271775 on every 2-adic scale
+
+Let a(n) be the number of ordered nonnegative tuples in Zhi-Wei Sun's
+A271775. For n>=1 write u for its odd part. For every epsilon>0,
+uniformly in the power of 2 dividing n, there are effective constants
+such that, for u sufficiently large,
+
+    c_epsilon u^(3/4-epsilon) <= a(n) <= C_epsilon u^(3/4+epsilon).
+
+Thus a(n)>1 outside finitely many effectively bounded odd parts. The
+remaining checks for positivity and for any proposed list of unique cases reduce to
+a genuinely finite computation, because a(16n)=a(n) for even n. No
+numerical cutoff or complete computation up to it is asserted here. The uniqueness list currently in OEIS is already contradicted by n=46 for the written ordering; see Uniqueness.lean and oeis-audit.log.
+
+1. Three-square counts with a margin.
+
+The polynomial and harmonic theta calculation in effective-growth.txt,
+sections 1 and 2, applies to all M congruent to 1,2,3,5,6 modulo 8.
+Such M are not divisible by 4, so the odd square factor f in M=t f^2
+is coprime to level 4. In the case M=3 mod 8 the Gauss formula reads
+r3(M)=24 H(M), with fundamental discriminant D=-t. In the cases
+M=1,2 mod 4 it reads r3(M)=12 H(4M), with D=-4t. These exhaust
+the congruences above. In either case the positive term belonging to
+the quadratic order of conductor f gives the lower bound used in
+section 3 of effective-growth.txt. Thus, except possibly for the one
+imaginary quadratic field of Tatuzawa's theorem, whenever M is above
+an effective threshold there are >>_eta M^(1/2-eta) signed, ordered
+triples on its sphere having every absolute-coordinate triangle slack
+greater than sqrt(M)/120. Here 0<eta<1/28 and the exponent loss in
+Waibel's estimate is chosen strictly below 1/28-eta.
+
+2. Both types of gaps at primitive 2-adic levels.
+
+Let b_j(m) count the same tuples with x-y=j*d^2, d>=0, for j=1,2.
+Assume 4 does not divide m. For 0<=d, 10^6 d^4<=m, put g=j*d^2
+and L=2m-g^2. Choose d and the ternary norm M as follows.
+
+  m odd, j=1: all d; M=L. For even d, M=2 mod 4; for odd d, M=1 mod 4.
+  m odd, j=2: all d; M=L=2 mod 4.
+  m=2u (u odd), j=1: odd d; M=L=3 mod 8.
+  m=2u (u odd), j=2: M=L/4=u-d^4. Take even d when u=1,3,5 mod 8,
+                      and odd d when u=7 mod 8, giving M=6 mod 8 then.
+
+Each row has >>m^(1/4) distinct candidates and M is comparable to m
+with absolute constants. For the last row double the three coordinates
+to obtain squared norm L. In the first three rows take the triple
+directly. Select a coordinate A of parity g with both remaining
+coordinates of the same parity. This follows by reducing squares
+modulo 4: if L=1 mod 4 select the sole odd one, if L=2 mod 4 the
+sole even one, and if L=3 mod 8 all three are odd. In the last row
+all doubled coordinates are even. Use absolute values and name the
+remaining coordinates B>=C. For triples with the margin in section 1,
+
+                A-(B-C) > sqrt(L)/120 >= g.
+
+Hence (x,y,z,w)=((A+g)/2,(A-g)/2,(B-C)/2,(B+C)/2) is an ordered
+nonnegative tuple of norm m. For given d each tuple determines the
+three absolute coordinates up to permutation, so at most 48 signed
+ordered triples produce it. Distinct d give disjoint tuples.
+
+3. Counting the indices in the potentially exceptional squareclass.
+
+Fix any squarefree t>0. For every d in one of the first three rows
+with M=t*f^2, the element g+f*sqrt(-t) has norm 2m. In the last row
+use d^2+f*sqrt(-t) of norm u. These are algebraic integers in the
+maximal order of Q(sqrt(-t)); their real parts distinguish the d's.
+The number of elements of given positive norm h is <=6*tau(h).
+Indeed a prime power p^e contributes at most e+1 ideals of norm p^e
+by the split, ramified, and inert cases. Unique ideal factorization
+gives at most tau(h) ideals of norm h; a principal ideal has at most
+six generators of that norm by the imaginary quadratic unit bound.
+Consequently, uniformly in the identity of the exceptional field,
+only O_delta(m^delta) eligible d are lost for every delta>0. The
+ordinary divisor bound here is effective. Apply section 1 to all the
+others. For every epsilon>0 and m sufficiently large this proves
+
+                b_j(m) >>_epsilon m^(3/4-epsilon),   j=1,2.
+
+Moreover any two distinct fixed eligible d eventually give different
+squareclasses within the same row. The norms differ by a nonzero
+constant, whereas two distinct numbers t*f^2,t*h^2 both >=Y differ
+by at least 2*sqrt(Y) for t>=1. Thus even a fixed pair of admissible
+gaps supplies a representation, uniformly outside an effective bound.
+
+For the upper bound, for each d a tuple determines precisely the
+ordered triple (x+y,w+z,w-z) of norm 2m-j^2 d^4. There are O(m^1/4)
+choices of d. For positive M use r3(M)<<_epsilon M^(1/2+epsilon)
+by the two-square divisor bound, and for M=0 there is one triple.
+It follows that b_j(m)<<_epsilon m^(3/4+epsilon) for all m>=1,
+including multiples of 4.
+
+4. Powers of 2 and the finite reduction.
+
+Write n=4^a m with 4 not dividing m, so m is u or 2u. Multiply each
+coordinate of a tuple at m by 2^a. If a is even use j=1; if a is odd
+use j=2. The new gap 2^a j d^2 is a square in both cases. This
+injection proves the uniform lower bound for a(n).
+
+For the reverse bound, any representation of a multiple of 8 by four
+squares has four even coordinates (squares are 0,1,4 modulo 8).
+For a>=1, divide all coordinates by 2 exactly a-1 times, reaching
+squared norm 4m. The integer gap there is a square if a-1 is even,
+and twice a square if a-1 is odd, by the valuation at 2; zero belongs
+to both types. The map is injective and the preceding upper bound at
+4m proves the claim. The case a=0 follows directly at m.
+
+For even n, a tuple of squared norm 16n goes through two such forced
+divisions and reaches squared norm n with a square gap, inversely to
+multiplication of all coordinates by 4. This proves a(16n)=a(n).
+Thus for each remaining bounded odd u it suffices to check 2^e*u for
+e=0,1,2,3,4. The proposed exception list in Sun's (i) has the same
+period four for e>=1. The isolated index n=0 gives exactly one tuple.
+
+Sources: the definitions, Sun's exception list and OEIS A271775 are at
+https://oeis.org/A271775 . The bibliography for the harmonic bound,
+Tatuzawa's exceptional discriminant and Gauss's formula is recorded
+in effective-growth.txt. This is a mathematical proof on paper; the
+analytic inequalities have not been formalized in Lean.

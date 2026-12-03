@@ -1,0 +1,5 @@
+Compared 10001 b-file entries.
+Disagreements with Mathematica loop: 0
+Disagreements with written definition: 9886
+First discrepancies (n, b-file, ordered): [(6, 3, 2), (9, 4, 3), (14, 3, 2), (17, 5, 4), (18, 5, 4), (19, 3, 2), (22, 4, 3), (23, 3, 2), (26, 6, 5), (27, 5, 4)]
+Indices unique only under the written definition: [46, 248, 376, 736, 3968, 6016]
