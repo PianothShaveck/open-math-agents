@@ -1,0 +1,39 @@
+import FourPrimeShard79Trace16M570Part005
+import FourPrimeShard79Trace16M570Part006
+import FourPrimeShard79Trace16M570Part007
+import FourPrimeShard79Trace16M570Part008
+import FourPrimeShard79Trace16M570Part009
+import FourPrimeShard79Trace16M570Part010
+import FourPrimeShard79Trace16M570Part011
+import FourPrimeShard79Trace16M570Part012
+import FourPrimeShard79Trace16M570Part013
+import FourPrimeShard79Trace16M570Part014
+import FourPrimeShard79Trace16M570Part015
+import FourPrimeShard79Trace16M570Part016
+import FourPrimeShard79Trace16M570Part017
+import FourPrimeShard79Trace16M570Part018
+import FourPrimeShard79Trace16M570Part019
+import FourPrimeShard79Trace16M570Part020
+import FourPrimeExtension79Trace16M570Node21Part000
+import FourPrimeExtension79Trace16M570Node21Part004
+import FourPrimeExtension79Trace16M570Node21Part008
+import FourPrimeExtension79Trace16M570Node21Part012
+import FourPrimeExtension79Trace16M570Node21Part016
+import FourPrimeExtension79Trace16M570Node21Part020
+import FourPrimeExtension79Trace16M570Node21Part024
+import FourPrimeExtension79Trace16M570Node21Part028
+import FourPrimeExtension79Trace16M570Node21Part032
+
+namespace DivisorDecimalScreen.FourPrimeInterval
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 20000
+
+def row_79_16M570_21 : Row :=
+  ⟨⟨79,593,10,5,2,1,0⟩, ⟨92610,100000⟩⟩
+
+theorem row_79_16M570_21_sound : (Obligation.concrete 8 5 row_79_16M570_21).Sound :=
+  Obligation.concrete_step (next := [row_79_16M570_5, row_79_16M570_6, row_79_16M570_7, row_79_16M570_8, row_79_16M570_9, row_79_16M570_10, row_79_16M570_11, row_79_16M570_12, row_79_16M570_13, row_79_16M570_14, row_79_16M570_15, row_79_16M570_16, row_79_16M570_17, row_79_16M570_18, row_79_16M570_19, row_79_16M570_20])
+    (by decide +kernel) (advance_certified (row := row_79_16M570_21) (scans := [scan_79_16M570_21_0, scan_79_16M570_21_1, scan_79_16M570_21_2, scan_79_16M570_21_3, scan_79_16M570_21_4, scan_79_16M570_21_5, scan_79_16M570_21_6, scan_79_16M570_21_7, scan_79_16M570_21_8, scan_79_16M570_21_9, scan_79_16M570_21_10, scan_79_16M570_21_11, scan_79_16M570_21_12, scan_79_16M570_21_13, scan_79_16M570_21_14, scan_79_16M570_21_15, scan_79_16M570_21_16, scan_79_16M570_21_17, scan_79_16M570_21_18, scan_79_16M570_21_19, scan_79_16M570_21_20, scan_79_16M570_21_21, scan_79_16M570_21_22, scan_79_16M570_21_23, scan_79_16M570_21_24, scan_79_16M570_21_25, scan_79_16M570_21_26, scan_79_16M570_21_27, scan_79_16M570_21_28, scan_79_16M570_21_29, scan_79_16M570_21_30, scan_79_16M570_21_31, scan_79_16M570_21_32, scan_79_16M570_21_33, scan_79_16M570_21_34, scan_79_16M570_21_35]) (by decide +kernel)) (allSound_cons row_79_16M570_5_sound (allSound_cons row_79_16M570_6_sound (allSound_cons row_79_16M570_7_sound (allSound_cons row_79_16M570_8_sound (allSound_cons row_79_16M570_9_sound (allSound_cons row_79_16M570_10_sound (allSound_cons row_79_16M570_11_sound (allSound_cons row_79_16M570_12_sound (allSound_cons row_79_16M570_13_sound (allSound_cons row_79_16M570_14_sound (allSound_cons row_79_16M570_15_sound (allSound_cons row_79_16M570_16_sound (allSound_cons row_79_16M570_17_sound (allSound_cons row_79_16M570_18_sound (allSound_cons row_79_16M570_19_sound (allSound_cons row_79_16M570_20_sound allSound_nil))))))))))))))))
+
+end DivisorDecimalScreen.FourPrimeInterval

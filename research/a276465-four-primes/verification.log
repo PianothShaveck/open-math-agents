@@ -1,0 +1,353 @@
+A276465 exact four-prime support, 2026-12-03
+Final Windows replay exit code 0 observed at 18:05 UTC.
+Lean 4.33.1 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6.
+Formal Conjectures checkout 9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+Mathlib checkout 0df444a360eaa60ab8c11dca51a86af692955474.
+Canonical statement SHA-256 c959d19acea6d9a11aa08f11bc4aedcbb83aa3e4476b4bdbb1de232899ee2d53.
+Mathlib.olean SHA-256 35ab1ec9b0fad25ed6f1f267d045812c90505d81472bcaafb6b93d0e05938ff7 matched the WSL and Windows caches.
+Final FourPrimeCoverage.olean SHA-256 9045cf55051a68df86cbe46eb435fbc8b356a4fcaff626b5e6470ed144d565d2.
+Local source manifest SHA-256 024c97912fcbce10674e9418d58967c1a301ea761e6bdbd8449944a21f4dc528.
+The source manifest hashes lines of module name, space, and raw-source SHA-256 in sorted module order.
+The reachable graph has 454 local modules and uses 24 contiguous certified ranges over [11, 1000).
+The cache reused successful modules from the earlier WSL checks. WSL interrupted during the resume.
+On Windows, the replay reused the imported environment across modules with identical imports and elaborated each source.
+The first Windows batch was interrupted during host paging and the main Windows replay resumed from its ten completed modules.
+The final root was compiled by the standard Lean command. Its transitive axiom report appears at the end of this log.
+Peak sampled private working set in the completed replay was 4901104 KiB.
+The Bash replay passed its syntax check and a cache-freshness check for shards 011, 051, and 101.
+
+FIRST WINDOWS BATCH (INTERRUPTED)
+FourPrimeIsolated131Batch00.lean
+6.379000 s
+FourPrimeIsolated131Batch01.lean
+1.012000 s
+FourPrimeIsolated131Batch02.lean
+30.903000 s
+FourPrimeIsolated131Batch03.lean
+20.884000 s
+FourPrimeIsolated131Batch04.lean
+0.143000 s
+FourPrimeIsolated311Batch00.lean
+3.425000 s
+FourPrimeIsolated311Batch01.lean
+1.024000 s
+FourPrimeIsolated311Batch02.lean
+1.601000 s
+FourPrimeIsolated311Batch03.lean
+3.257000 s
+FourPrimeIsolated311Batch04.lean
+7.751000 s
+FourPrimeIsolated311Batch05.lean
+100.95 s, 2994524 KiB private working set, 6161600 KiB working set, 12010712 KiB private commit
+
+COMPLETED WINDOWS REPLAY
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Replay starts with 454 reachable local modules
+Checking 50 module(s) importing FourPrimeStart
+FourPrimeIsolated311Batch05.lean
+11.159000 s
+FourPrimeIsolated421Batch00.lean
+10.857000 s
+FourPrimeIsolated421Batch01.lean
+9.743000 s
+FourPrimeIsolated431Batch00.lean
+1.599000 s
+FourPrimeIsolated431Batch01.lean
+9.034000 s
+FourPrimeIsolated431Batch02.lean
+12.023000 s
+FourPrimeIsolated431Batch03.lean
+11.443000 s
+FourPrimeShard461Part00.lean
+0.146000 s
+FourPrimeShard461Part01.lean
+3.888000 s
+FourPrimeShard461Part02.lean
+0.783000 s
+FourPrimeShard461Part03.lean
+0.144000 s
+FourPrimeShard461Part04.lean
+0.107000 s
+FourPrimeShard461Part05.lean
+1.997000 s
+FourPrimeShard461Part06.lean
+0.165000 s
+FourPrimeShard461Part07.lean
+0.547000 s
+FourPrimeShard461Part08.lean
+1.560000 s
+FourPrimeShard461Part09.lean
+6.695000 s
+FourPrimeShard461Part10.lean
+0.183000 s
+FourPrimeShard461Part11.lean
+0.120000 s
+FourPrimeShard461Part13.lean
+1.441000 s
+FourPrimeShard461Part14.lean
+10.174000 s
+FourPrimeShard461Part15.lean
+2.436000 s
+FourPrimeShard461Part16.lean
+0.332000 s
+FourPrimeShard461Part17.lean
+0.246000 s
+FourPrimeShard461Part18.lean
+2.626000 s
+FourPrimeIsolated521Batch00.lean
+18.895000 s
+FourPrimeIsolated521Batch01.lean
+23.391000 s
+FourPrimeIsolated521Batch02.lean
+0.183000 s
+FourPrimeIsolated541Batch00.lean
+2.932000 s
+FourPrimeIsolated541Batch01.lean
+2.402000 s
+FourPrimeIsolated541Batch02.lean
+7.357000 s
+FourPrimeIsolated541Batch03.lean
+14.952000 s
+FourPrimeIsolated541Batch04.lean
+8.595000 s
+FourPrimeIsolated541Batch05.lean
+4.180000 s
+FourPrimeIsolated571Batch00.lean
+2.540000 s
+FourPrimeIsolated571Batch01.lean
+2.906000 s
+FourPrimeIsolated571Batch02.lean
+0.764000 s
+FourPrimeIsolated571Batch03.lean
+11.377000 s
+FourPrimeIsolated571Batch04.lean
+10.992000 s
+FourPrimeIsolated631Batch00.lean
+1.959000 s
+FourPrimeIsolated631Batch01.lean
+10.550000 s
+FourPrimeIsolated631Batch02.lean
+10.867000 s
+FourPrimeShard641Part00.lean
+0.103000 s
+FourPrimeShard641Part01.lean
+1.491000 s
+FourPrimeShard641Part02.lean
+1.757000 s
+FourPrimeShard641Part03.lean
+0.630000 s
+FourPrimeShard641Part04.lean
+3.024000 s
+FourPrimeShard641Part05.lean
+0.616000 s
+FourPrimeShard641Part06.lean
+0.110000 s
+FourPrimeShard641Part07.lean
+0.083000 s
+260.19 s, 3538684 KiB private working set, 6714452 KiB working set, 12242500 KiB private commit
+385/454 local modules up to date
+Checking 38 module(s) importing FourPrimeStart
+FourPrimeShard641Part08.lean
+8.770000 s
+FourPrimeShard641Part09.lean
+0.931000 s
+FourPrimeShard641Part10.lean
+0.231000 s
+FourPrimeShard641Part11.lean
+0.194000 s
+FourPrimeShard641Part12.lean
+11.722000 s
+FourPrimeShard641Part13.lean
+0.325000 s
+FourPrimeShard641Part14.lean
+1.253000 s
+FourPrimeShard641Part15.lean
+20.461000 s
+FourPrimeShard641Part16.lean
+2.438000 s
+FourPrimeShard641Part17.lean
+11.572000 s
+FourPrimeIsolated661Batch00.lean
+4.677000 s
+FourPrimeIsolated661Batch01.lean
+6.464000 s
+FourPrimeIsolated661Batch02.lean
+4.093000 s
+FourPrimeIsolated661Batch03.lean
+17.838000 s
+FourPrimeIsolated661Batch04.lean
+17.605000 s
+FourPrimeIsolated751Batch00.lean
+1.719000 s
+FourPrimeIsolated751Batch01.lean
+3.423000 s
+FourPrimeIsolated751Batch02.lean
+5.794000 s
+FourPrimeIsolated751Batch03.lean
+22.303000 s
+FourPrimeIsolated751Batch04.lean
+18.800000 s
+FourPrimeIsolated751Batch05.lean
+4.660000 s
+FourPrimeIsolated751Batch06.lean
+0.233000 s
+FourPrimeIsolated761Batch00.lean
+1.207000 s
+FourPrimeIsolated761Batch01.lean
+1.292000 s
+FourPrimeIsolated761Batch02.lean
+1.774000 s
+FourPrimeIsolated761Batch03.lean
+15.726000 s
+FourPrimeIsolated761Batch04.lean
+3.369000 s
+FourPrimeIsolated821Batch00.lean
+5.774000 s
+FourPrimeIsolated821Batch01.lean
+15.357000 s
+FourPrimeIsolated821Batch02.lean
+0.191000 s
+FourPrimeIsolated881Batch00.lean
+3.002000 s
+FourPrimeIsolated881Batch01.lean
+14.652000 s
+FourPrimeIsolated881Batch02.lean
+6.943000 s
+FourPrimeIsolated911Batch00.lean
+10.388000 s
+FourPrimeIsolated911Batch01.lean
+12.743000 s
+FourPrimeIsolated941Batch00.lean
+2.494000 s
+FourPrimeIsolated941Batch01.lean
+24.507000 s
+FourPrimeIsolated941Batch02.lean
+1.173000 s
+351.49 s, 4901104 KiB private working set, 8077540 KiB working set, 13109152 KiB private commit
+423/454 local modules up to date
+Checking 1 module(s) importing FourPrimeIsolated131Batch00, FourPrimeIsolated131Batch01, FourPrimeIsolated131Batch02, FourPrimeIsolated131Batch03, FourPrimeIsolated131Batch04
+FourPrimeIsolated131.lean
+18.07 s, 649928 KiB private working set, 3690228 KiB working set, 8371400 KiB private commit
+424/454 local modules up to date
+Checking 1 module(s) importing FourPrimeStart, FourPrimeSmallRange, FourPrimeIsolated131
+FourPrimeShard101.lean
+89.40 s, 3100512 KiB private working set, 5928844 KiB working set, 10852216 KiB private commit
+425/454 local modules up to date
+Checking 1 module(s) importing FourPrimeIsolated311Batch00, FourPrimeIsolated311Batch01, FourPrimeIsolated311Batch02, FourPrimeIsolated311Batch03, FourPrimeIsolated311Batch04, FourPrimeIsolated311Batch05
+FourPrimeIsolated311.lean
+17.16 s, 675680 KiB private working set, 3705432 KiB working set, 8371216 KiB private commit
+426/454 local modules up to date
+Checking 1 module(s) importing FourPrimeStart, FourPrimeSmallRange, FourPrimeIsolated311
+FourPrimeShard301.lean
+45.15 s, 2305084 KiB private working set, 5331552 KiB working set, 10032984 KiB private commit
+427/454 local modules up to date
+Checking 1 module(s) importing FourPrimeIsolated421Batch00, FourPrimeIsolated421Batch01
+FourPrimeIsolated421.lean
+15.36 s, 613176 KiB private working set, 3655428 KiB working set, 8304760 KiB private commit
+428/454 local modules up to date
+Checking 1 module(s) importing FourPrimeIsolated431Batch00, FourPrimeIsolated431Batch01, FourPrimeIsolated431Batch02, FourPrimeIsolated431Batch03
+FourPrimeIsolated431.lean
+15.56 s, 618768 KiB private working set, 3641168 KiB working set, 8305308 KiB private commit
+429/454 local modules up to date
+Checking 1 module(s) importing FourPrimeStart, FourPrimeSmallRange, FourPrimeIsolated421, FourPrimeIsolated431
+FourPrimeShard401.lean
+34.02 s, 1411464 KiB private working set, 3590112 KiB working set, 9279676 KiB private commit
+430/454 local modules up to date
+Checking 1 module(s) importing FourPrimeShard461Leaf12Part00, FourPrimeShard461Leaf12Part01, FourPrimeShard461Leaf12Part02, FourPrimeShard461Leaf12Part03, FourPrimeShard461Leaf12Part04, FourPrimeShard461Leaf12Part05, FourPrimeShard461Leaf12Part06, FourPrimeShard461Leaf12Part07
+FourPrimeShard461Part12.lean
+40.94 s, 443364 KiB private working set, 3482228 KiB working set, 8138484 KiB private commit
+431/454 local modules up to date
+Checking 1 module(s) importing FourPrimeShard461Part00, FourPrimeShard461Part01, FourPrimeShard461Part02, FourPrimeShard461Part03, FourPrimeShard461Part04, FourPrimeShard461Part05, FourPrimeShard461Part06, FourPrimeShard461Part07, FourPrimeShard461Part08, FourPrimeShard461Part09, FourPrimeShard461Part10, FourPrimeShard461Part11, FourPrimeShard461Part12, FourPrimeShard461Part13, FourPrimeShard461Part14, FourPrimeShard461Part15, FourPrimeShard461Part16, FourPrimeShard461Part17, FourPrimeShard461Part18
+FourPrimeShard461.lean
+17.20 s, 685496 KiB private working set, 3723212 KiB working set, 8402300 KiB private commit
+432/454 local modules up to date
+Checking 1 module(s) importing FourPrimeIsolated521Batch00, FourPrimeIsolated521Batch01, FourPrimeIsolated521Batch02
+FourPrimeIsolated521.lean
+19.87 s, 612932 KiB private working set, 3655172 KiB working set, 8304772 KiB private commit
+433/454 local modules up to date
+Checking 1 module(s) importing FourPrimeIsolated541Batch00, FourPrimeIsolated541Batch01, FourPrimeIsolated541Batch02, FourPrimeIsolated541Batch03, FourPrimeIsolated541Batch04, FourPrimeIsolated541Batch05
+FourPrimeIsolated541.lean
+18.47 s, 640148 KiB private working set, 3637128 KiB working set, 8338292 KiB private commit
+434/454 local modules up to date
+Checking 1 module(s) importing FourPrimeStart, FourPrimeSmallRange, FourPrimeIsolated521, FourPrimeIsolated541
+FourPrimeShard501.lean
+20.17 s, 767400 KiB private working set, 3804512 KiB working set, 8479924 KiB private commit
+435/454 local modules up to date
+Checking 1 module(s) importing FourPrimeIsolated571Batch00, FourPrimeIsolated571Batch01, FourPrimeIsolated571Batch02, FourPrimeIsolated571Batch03, FourPrimeIsolated571Batch04
+FourPrimeIsolated571.lean
+17.66 s, 621880 KiB private working set, 3625176 KiB working set, 8338016 KiB private commit
+436/454 local modules up to date
+Checking 1 module(s) importing FourPrimeStart, FourPrimeSmallRange, FourPrimeIsolated571
+FourPrimeShard551.lean
+21.78 s, 1014464 KiB private working set, 4042592 KiB working set, 8747348 KiB private commit
+437/454 local modules up to date
+Checking 1 module(s) importing FourPrimeIsolated631Batch00, FourPrimeIsolated631Batch01, FourPrimeIsolated631Batch02
+FourPrimeIsolated631.lean
+18.36 s, 604652 KiB private working set, 3643884 KiB working set, 8304924 KiB private commit
+438/454 local modules up to date
+Checking 1 module(s) importing FourPrimeStart, FourPrimeSmallRange, FourPrimeIsolated631
+FourPrimeShard601.lean
+32.01 s, 1292332 KiB private working set, 4256776 KiB working set, 8994092 KiB private commit
+439/454 local modules up to date
+Checking 1 module(s) importing FourPrimeShard641Part00, FourPrimeShard641Part01, FourPrimeShard641Part02, FourPrimeShard641Part03, FourPrimeShard641Part04, FourPrimeShard641Part05, FourPrimeShard641Part06, FourPrimeShard641Part07, FourPrimeShard641Part08, FourPrimeShard641Part09, FourPrimeShard641Part10, FourPrimeShard641Part11, FourPrimeShard641Part12, FourPrimeShard641Part13, FourPrimeShard641Part14, FourPrimeShard641Part15, FourPrimeShard641Part16, FourPrimeShard641Part17
+FourPrimeShard641.lean
+20.17 s, 697060 KiB private working set, 3722848 KiB working set, 8403912 KiB private commit
+440/454 local modules up to date
+Checking 1 module(s) importing FourPrimeIsolated661Batch00, FourPrimeIsolated661Batch01, FourPrimeIsolated661Batch02, FourPrimeIsolated661Batch03, FourPrimeIsolated661Batch04
+FourPrimeIsolated661.lean
+16.96 s, 631004 KiB private working set, 3672340 KiB working set, 8347964 KiB private commit
+441/454 local modules up to date
+Checking 1 module(s) importing FourPrimeStart, FourPrimeSmallRange, FourPrimeIsolated661
+FourPrimeShard642.lean
+30.51 s, 2003596 KiB private working set, 4937832 KiB working set, 9727368 KiB private commit
+442/454 local modules up to date
+Checking 1 module(s) importing FourPrimeIsolated751Batch00, FourPrimeIsolated751Batch01, FourPrimeIsolated751Batch02, FourPrimeIsolated751Batch03, FourPrimeIsolated751Batch04, FourPrimeIsolated751Batch05, FourPrimeIsolated751Batch06
+FourPrimeIsolated751.lean
+17.47 s, 648900 KiB private working set, 3691260 KiB working set, 8340136 KiB private commit
+443/454 local modules up to date
+Checking 1 module(s) importing FourPrimeStart, FourPrimeSmallRange, FourPrimeIsolated751
+FourPrimeShard751.lean
+19.98 s, 443588 KiB private working set, 3478676 KiB working set, 8138712 KiB private commit
+444/454 local modules up to date
+Checking 1 module(s) importing FourPrimeIsolated761Batch00, FourPrimeIsolated761Batch01, FourPrimeIsolated761Batch02, FourPrimeIsolated761Batch03, FourPrimeIsolated761Batch04
+FourPrimeIsolated761.lean
+22.58 s, 621840 KiB private working set, 3655468 KiB working set, 8338264 KiB private commit
+445/454 local modules up to date
+Checking 1 module(s) importing FourPrimeStart, FourPrimeSmallRange, FourPrimeIsolated761
+FourPrimeShard752.lean
+19.67 s, 783476 KiB private working set, 3786500 KiB working set, 8518816 KiB private commit
+446/454 local modules up to date
+Checking 1 module(s) importing FourPrimeIsolated821Batch00, FourPrimeIsolated821Batch01, FourPrimeIsolated821Batch02
+FourPrimeIsolated821.lean
+17.26 s, 613484 KiB private working set, 3655728 KiB working set, 8304768 KiB private commit
+447/454 local modules up to date
+Checking 1 module(s) importing FourPrimeStart, FourPrimeSmallRange, FourPrimeIsolated821
+FourPrimeShard801.lean
+41.54 s, 2835780 KiB private working set, 5736032 KiB working set, 10576656 KiB private commit
+448/454 local modules up to date
+Checking 1 module(s) importing FourPrimeIsolated881Batch00, FourPrimeIsolated881Batch01, FourPrimeIsolated881Batch02
+FourPrimeIsolated881.lean
+17.86 s, 605304 KiB private working set, 3613984 KiB working set, 8304920 KiB private commit
+449/454 local modules up to date
+Checking 1 module(s) importing FourPrimeStart, FourPrimeSmallRange, FourPrimeIsolated881
+FourPrimeShard851.lean
+22.28 s, 809956 KiB private working set, 3809520 KiB working set, 8527236 KiB private commit
+450/454 local modules up to date
+Checking 1 module(s) importing FourPrimeIsolated911Batch00, FourPrimeIsolated911Batch01
+FourPrimeIsolated911.lean
+18.46 s, 634444 KiB private working set, 3636312 KiB working set, 8337564 KiB private commit
+451/454 local modules up to date
+Checking 1 module(s) importing FourPrimeIsolated941Batch00, FourPrimeIsolated941Batch01, FourPrimeIsolated941Batch02
+FourPrimeIsolated941.lean
+16.26 s, 630632 KiB private working set, 3659872 KiB working set, 8337656 KiB private commit
+452/454 local modules up to date
+Checking 1 module(s) importing FourPrimeStart, FourPrimeSmallRange, FourPrimeIsolated911, FourPrimeIsolated941
+FourPrimeShard901.lean
+20.17 s, 811080 KiB private working set, 3813432 KiB working set, 8521640 KiB private commit
+453/454 local modules up to date
+Checking 1 module(s) importing FourPrimeShard011, FourPrimeShard051, FourPrimeShard101, FourPrimeShard151, FourPrimeShard201, FourPrimeShard251, FourPrimeShard301, FourPrimeShard351, FourPrimeShard401, FourPrimeShard451, FourPrimeShard461, FourPrimeShard462, FourPrimeShard501, FourPrimeShard551, FourPrimeShard601, FourPrimeShard641, FourPrimeShard642, FourPrimeShard701, FourPrimeShard751, FourPrimeShard752, FourPrimeShard801, FourPrimeShard851, FourPrimeShard901, FourPrimeShard951
+FourPrimeCoverage.lean
+'DivisorDecimalScreen.four_prime_card_ne_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+18.47 s, 458420 KiB private working set, 3512232 KiB working set, 8167516 KiB private commit
+454/454 local modules up to date
+Replay total 1374.53 s
