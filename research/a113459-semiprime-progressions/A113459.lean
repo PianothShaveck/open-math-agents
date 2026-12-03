@@ -760,3 +760,50 @@ end A113459Gaps
 #print axioms A113459Gaps.semiprime_length_le
 #print axioms A113459Gaps.H2_iff_gap
 #print axioms A113459Gaps.wasserman_iff_gap
+
+
+
+namespace A113459Gaps
+open OMA.S_oeis_a113459
+
+/-- An H2 counterexample forces a single prime-free gap containing n, p² and s,
+and in particular the full interval between p² and (p+1)². -/
+theorem bad_square_interval {n s d : ℕ} (hn : 1 < n) (hns : n ≤ s)
+    (miss : s < leastPrimeGe n) (np : ¬ IsPrimePow s) (hd : 0 < d)
+    (cop : s.Coprime d) (equal : ∀ i < n, signature (s+i*d)=signature s) :
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p+2 ≤ q ∧ s=p*q ∧ n ≤ p*(p-1) ∧
+      n+3*p ≤ s ∧ (∀ r ∈ Finset.Icc n s, ¬ r.Prime) ∧
+      (∀ r ∈ Finset.Ioo (p^2) ((p+1)^2), ¬ r.Prime) := by
+  obtain ⟨a,b,ha,hb,ab,hs⟩ := exceptional_semiprime hn hns miss np hd cop equal
+  obtain ⟨p,q,hp,hq,hlt,hpq⟩ : ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p < q ∧ s=p*q := by
+    rcases lt_or_gt_of_ne ab with h|h
+    · exact ⟨a,b,ha,hb,h,hs⟩
+    · exact ⟨b,a,hb,ha,h,hs.trans (mul_comm _ _)⟩
+  have empty : ∀ r ∈ Finset.Icc n s, ¬ r.Prime := by
+    intro r hr prime
+    obtain ⟨lo,hi⟩ := Finset.mem_Icc.mp hr
+    have := Nat.sInf_le (s:={x : ℕ | x.Prime ∧ n ≤ x}) ⟨prime,lo⟩
+    change leastPrimeGe n ≤ r at this
+    omega
+  have length := semiprime_length_le hp hq hlt (hpq ▸ cop) (hpq ▸ equal)
+  have oddp : p ≠ 2 := by
+    rintro rfl
+    have n2 : n ≤ 2 := length
+    exact empty 2 (Finset.mem_Icc.mpr ⟨n2,by omega⟩) Nat.prime_two
+  have p2 := hp.two_le
+  have oq : q ≠ 2 := by omega
+  obtain ⟨u,hu⟩ := hp.odd_of_ne_two oddp
+  obtain ⟨v,hv⟩ := hq.odd_of_ne_two oq
+  have step : p+2 ≤ q := by omega
+  have stop := Nat.mul_le_mul_left p step
+  have sub : p-1+1=p := by omega
+  have len : p*(p-1)+p=p*p := by calc
+    p*(p-1)+p=p*(p-1+1) := by ring
+    _=p*p := by rw [sub]
+  refine ⟨p,q,hp,hq,step,hpq,length,by nlinarith,empty,?_⟩
+  intro r hr
+  obtain ⟨lo,hi⟩ := Finset.mem_Ioo.mp hr
+  exact empty _ (Finset.mem_Icc.mpr ⟨by nlinarith,by nlinarith⟩)
+
+end A113459Gaps
+#print axioms A113459Gaps.bad_square_interval
