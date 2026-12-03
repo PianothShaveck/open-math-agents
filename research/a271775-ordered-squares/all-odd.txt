@@ -86,4 +86,4 @@ formalization credited in LegendreThreeSquares.lean. The first six
 sections of the local OEIS audit discuss the different tuple ordering
 in the posted program. The proof here resolves positivity under the
 written ordering; its geometric and finite certificates are exact
-computer-assisted proofs. A full Lean replay is a separate deliverable.
+computer-assisted proofs. The complete standalone Lean proof is in oeis-a271775.lean. See root-kernel.log for the axiom audit and classification/proof.md for uniqueness.

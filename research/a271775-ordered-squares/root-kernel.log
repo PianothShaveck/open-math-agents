@@ -1,0 +1,4 @@
+Submission.lean:2390:14: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,22 @@
+q=231 modular: 585 matrices, 11088 residue classes, (36, 3) triangles and max depth
+q=9 free: 17 matrices, (9, 1) triangles and max depth
+q=7 modular with row permutations: 27 matrices, 37 residue classes, (13, 4) triangles and max depth
+a(3) = 1  (1,1,0,1)
+a(11) = 1  (1,1,0,3)
+a(47) = 1  (3,3,2,5)
+e=0 checked=33326466 largest_core=1406572099 exact=3 largest_exact_index=47
+a(46) = 1  (5,4,1,2)
+e=1 checked=4000 largest_core=15601 exact=1 largest_exact_index=46
+e=2 checked=133305882 largest_core=5626288165 exact=10 largest_exact_index=380
+a(8) = 1  (2,2,0,0)
+a(24) = 1  (2,2,0,4)
+a(56) = 1  (6,2,0,4)
+a(120) = 1  (8,4,2,6)
+a(632) = 1  (16,12,6,14)
+a(248) = 1  (12,8,2,6)
+a(376) = 1  (14,10,4,8)
+e=3 checked=8242 largest_core=62415 exact=7 largest_exact_index=632
+e=4 exact=3
+Odd indices: 3 11 47
+Even seeds: 8 24 46 56 120 248 376 632
+Also a(0) = 1.
