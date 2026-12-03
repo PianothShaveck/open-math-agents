@@ -1,0 +1,2 @@
+'A346063Counterexample.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+19.17 s, 461720 KiB private working set, 3462816 KiB working set, 8146784 KiB private commit
