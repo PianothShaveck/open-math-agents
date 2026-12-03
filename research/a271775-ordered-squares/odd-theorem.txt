@@ -1,0 +1,30 @@
+A271775. Prescribing many square differences simultaneously
+
+There exists N such that for every odd n >= N and every nonnegative
+integer d with 5*d^4 <= n there exist nonnegative integers x,y,z,w
+with x >= y >= z, w >= z, x-y=d^2 and n=x^2+y^2+z^2+w^2.
+
+Use the equidistribution of integral points on the two-dimensional unit
+sphere obtained by scaling triples of norm squared M, as M tends to
+infinity through the integers outside the classes 0,4,7 modulo 8.
+See theorem 8.1 in the lecture notes, page 28 (PDF page 22):
+https://www.epfl.ch/labs/tan/wp-content/uploads/2018/10/SPE-Chap1.pdf
+
+The open set on the sphere with each coordinate strictly between 1/2
+and 2/3 contains (1,1,1)/sqrt(3). A nonnegative continuous bump with
+positive integral supported there shows that every sufficiently large
+admissible M has a triple in this region after rescaling.
+Set M=2n-d^4. For d even its residues are 2,6 modulo 8 and exactly
+two coordinates are odd. For d odd its residues are 1,5 modulo 8
+and exactly one coordinate is odd. Designate by A the unique coordinate
+of parity d, and sort the others as B >= C. In original units,
+A-(B-C) > sqrt(M)/3 >= d^2. The last inequality uses n >= 5*d^4.
+Then take
+  x=(A+d^2)/2,  y=(A-d^2)/2,  z=(B-C)/2,  w=(B+C)/2.
+These integers satisfy the required ordering and their squares sum
+to (M+d^4)/2=n. The threshold is uniform in d since M >= 9*n/5.
+
+Different d give distinct representations. This proves at least
+1+floor((n/5)^(1/4)) such representations for every sufficiently
+large odd n. Setting d=0 alone leaves only finitely many odd exceptions
+to the equal-pair representation. No explicit threshold follows here.

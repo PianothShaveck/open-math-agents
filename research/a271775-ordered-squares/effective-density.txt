@@ -1,0 +1,41 @@
+An elementary, effective density-one argument for the odd part of A271775
+
+For each prime p=1 (mod 4), every odd n for which 2n is a nonzero
+fourth power modulo p has an ordered representation once n exceeds an
+effectively computable constant depending only on p.
+
+Write p=u^2+v^2, u odd and v even. The rational point
+z=(u+iv)^2/p of the unit circle has infinite order: the only roots of
+unity in Q(i) are the four Gaussian units, and both its real and
+imaginary parts are nonzero. Its powers are dense. Choose k with
+|Re(z^k)-3/5|<1/100 and |Im(z^k)-4/5|<1/100. This can be done by
+testing exact rational coordinates. Put h=p^k, U=h Re(z^k),
+V=h Im(z^k). U is odd and V is even.
+
+By Hensel lifting choose 0<=d<h^2 with d^4=2n (mod h^2). Write
+L=(2n-d^4)/h^2. For sufficiently large n this is positive, and
+L=1,2,5 or 6 (mod 8), since h^2=1 (mod 8). Legendre supplies a triple
+A,B,C>=0 of squared norm L with A of parity d and B>=C both of parity
+opposite to d. If A>=2B, use h(A,B,C), whose distinguished coordinate
+minus the absolute difference of the other two is at least hA/2.
+Otherwise take (UA+VB, |UB-VA|, hC). Its norm squared is h^2 L and
+its parities are as required. Its margin divided by h differs by at
+most 2(A+B)/100 <= 6B/100 from the margin of the normalized 3-4-5
+rotation. That margin is >= B/5: multiplying by five this is the
+inequality B+||3B-4A|-5C| <= 3A+4B for 0<=C<=B and A<=2B.
+The inequality also has a kernel proof in Rotation.lean.
+
+Consequently either construction has margin >= h sqrt(L)/(10 sqrt(6)).
+If 2n >= 601*h^8, then h^2 L=2n-d^4 >= 600*d^4. Thus the margin is
+at least d^2. With the distinguished coordinate A' and the others
+B',C' reordered by size, the four coordinates
+((A'+d^2)/2,(A'-d^2)/2,(B'-C')/2,(B'+C')/2)
+give the required ordered representation and square difference.
+
+For a finite set of such primes, the CRT shows that the fraction of
+odd classes missed is exactly the product of (1-(p-1)/(4p)). Every
+factor is <=4/5, and there are infinitely many primes 1 (mod 4).
+Thus for each epsilon>0 one can explicitly compute a modulus, cutoff,
+and union of progressions of relative density >=1-epsilon among odd
+integers on which the claim holds beyond that cutoff. This uses no
+analytic equidistribution on spheres and does not prove a global cutoff.
