@@ -1,0 +1,2 @@
+'DecimalForward.narrow_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalForward.first_digit' depends on axioms: [propext, Classical.choice, Quot.sound]

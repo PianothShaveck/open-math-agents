@@ -53,6 +53,34 @@ private theorem some_rise (b u v D m : ℕ) (cv : covers (b%10) D m)
   rw [Nat.mul_mod_mod] at flat
   exact ⟨j.val,jp,js,rise_of _ _ _ (by omega) (by omega)⟩
 
+theorem match_ranks (a b A B p T D m : ℕ) (hp : 0<p) (D9 : D≤9) (scale : b≤D*p)
+    (cv : covers (B%10) D m)
+    (same : ∀ j t : ℕ, j< m → t≤T →
+      profile (j*A) (t*a/p)=profile (j*B) (t*b/p)) :
+    ∀ t : ℕ, t≤T → t*b/p/10≤t*a/p/10 := by
+  let col (x t : ℕ) := t*x/p
+  change ∀ t : ℕ, t≤T → col b t/10 ≤ col a t/10
+  change (∀ j t : ℕ, j< m → t≤T → profile (j*A) (col a t)=profile (j*B) (col b t)) at same
+  intro t ht
+  induction t with
+  | zero => simp [col]
+  | succ t ih =>
+    have ht' : t≤T := by omega
+    have prev := ih ht'
+    have mono (x : ℕ) : col x t≤col x (t+1) :=
+      Nat.div_le_div_right (Nat.mul_le_mul_right _ (Nat.le_succ t))
+    have bound : col b (t+1)≤col b t+D := by
+      have h : (t+1)*b≤t*b+D*p := by rw [Nat.add_mul,one_mul];omega
+      exact (Nat.div_le_div_right h).trans_eq (Nat.add_mul_div_right _ _ (by omega))
+    have inc := mono a
+    by_cases incr : col b t/10<col b (t+1)/10
+    · obtain ⟨j,jp,js,up⟩ := some_rise B _ _ D m cv (mono b) bound D9 incr
+      rw [←same j t js ht',←same j (t+1) js ht] at up
+      have := rise_imp _ _ _ inc up
+      omega
+    · omega
+
+
 /-- The gap condition is needed only for the larger input. -/
 theorem one_sided (a b k D m : ℕ) (ab : a<b) (qp : 1<10^k) (mp : 2≤ m)
     (D9 : D≤9) (scale : b≤D*10^k) (cv : covers (b%10) D m) :
