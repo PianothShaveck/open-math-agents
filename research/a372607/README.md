@@ -35,3 +35,14 @@ To reproduce the table, build `ludic-count-v2.cpp` with C++20 and optimization, 
 g++ -O3 -std=c++20 ludic-count-v2.cpp -o ludic-count
 ./ludic-count 300000000 293543251 19667397751 1042372080751 30228790341751 1299837984695251
 ```
+
+## Restartable window
+
+The indexed executable can also use a persisted bitmap of the small heads. The optional checkpoint argument preserves the exact current window and prefix registers so a stopped run can continue. Both executables use C++20. The index is stored as a binary file, so the two programs should use the same machine byte order.
+
+```sh
+g++ -O3 -march=native -std=c++20 ludic-index.cpp -o ludic-index
+g++ -O3 -march=native -std=c++20 ludic-indexed-portable.cpp -o ludic-indexed
+./ludic-index 4000000000 ludic-4e9.bin
+./ludic-indexed ludic-4e9.bin --resume 48094005433724251 ludic-checkpoint.txt
+```
