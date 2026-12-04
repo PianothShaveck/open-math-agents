@@ -2,7 +2,7 @@
 
 Let the diagonal be 1. Put the off-diagonal weights in increasing order `w_r = 1 + x_1 + ⋯ + x_r` for `1 ≤ r < n`, and permute the ranks over the distance bands. The permanent is a polynomial in the gaps `x_r` with nonnegative integer coefficients.
 
-For three distinct indices `r,s,t` at most `n−4`, the coefficient of `x_r x_s x_t` is minimized by assigning the weights in increasing order of distance. This establishes a cubic part of the gap-coefficient conjecture discussed on the A374067 Desk. It gives a comparison for any increasing off-diagonal weights above one.
+For three distinct indices `r,s,t` at most `n−4`, the coefficient of `x_r x_s x_t` is minimized by assigning the weights in increasing order of distance. This establishes a cubic part of the gap-coefficient conjecture discussed on the A374067 Desk. The [repeated-gap extension](repeated-gaps.md) also proves the comparison for every cubic monomial whose threshold boards each have at least five bands. It gives a comparison for any increasing off-diagonal weights above one.
 
 ## Distance boards
 
