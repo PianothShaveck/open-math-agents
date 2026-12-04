@@ -82,7 +82,7 @@ struct Query {
 int main() {
     std::mt19937 rng(374067);
     Count tests = 0;
-    for (int n = 4; n <= 24; ++n) {
+    for (int n = 3; n <= 24; ++n) {
         std::vector<int> identity(n - 1);
         std::iota(identity.begin(), identity.end(), 1);
         std::vector<Board> sorted;
