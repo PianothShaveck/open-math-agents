@@ -20,6 +20,15 @@ int main() {
       int value=0;
       for(int t=2;t<q;t+=2) if(t%5) value+=pairSum(t-1)-pairSum(t);
       assert(value%9==0);
+      if(x<3*q) {
+        auto nearPair=[&](int t) {return sumdigits(1LL*(q+t)*x)+sumdigits(1LL*(q-t)*x);};
+        int near=0;
+        for(int t=2;t<q;t+=2) if(t%5) near+=nearPair(t-1)-nearPair(t);
+        assert(near%9==0);
+        near/=9;
+        if(x%5==0) assert(30*near>=11*q);
+        else assert(3*near<=q-1);
+      }
       value/=9;
       if(x%5==0) {
         assert(90*value>=26*q+10);

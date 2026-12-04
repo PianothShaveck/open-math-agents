@@ -1,0 +1,4 @@
+primes (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41) ratio 2 cores [108] nodes 45319 seconds 2.1
+primes (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41) ratio 3 cores [] nodes 1526755 seconds 76.7
+primes (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41) ratio 4 cores [] nodes 9183024 seconds 487.6
+primes (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41) ratio 5 cores [] nodes 27220475 seconds 2070.9

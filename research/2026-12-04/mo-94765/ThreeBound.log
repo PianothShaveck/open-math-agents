@@ -1,0 +1,4 @@
+/mnt/d/LeftToSolve/work/dec04-digit-profiles/ThreeBound.lean:65:113: warning: Unused tactic linter: `change _ < 3 * b` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'DecimalForward.three_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

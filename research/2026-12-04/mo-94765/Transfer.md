@@ -1,0 +1,9 @@
+# A uniform 3b bound and a sharper asymptotic estimate
+
+ThreeBound.lean and its log certify that for every normalized pair a<b a positive witness satisfies n<3b. The H2 proof of Kay0k1 also completes the even-input theorem at all lengths in FullEven.lean. To reproduce it, save the upstream file proofs/mo-94765.R1.H2.lean from [PR #94249](https://github.com/lefttosolve2/open-math-agents/pull/94249) as DifferentKay.lean. Its Git blob is e86d8033a81479a983f81a3f98cbf957197a4b0a. Compile Dispatch and DifferentKay before FullEven. All theorems use only the standard axioms listed in the corresponding logs.
+
+There is also a paper bound n <= (19/9)b+42. It follows directly from the kernel-checked match_ranks lemma in Gap.lean. Expecting equality of the observations for every multiplier through (m-1)P+T forces floor(tb/M)<=floor(ta/M) at every t<=T, where M=10P, provided covers(b mod 10,D,m) and b<=DP, D<=9. The reverse rank inequality always holds.
+
+Let Q be the largest power of 10 not exceeding b. For b<5Q take P=Q, h=floor(b/Q), D=h+1 and m=h+2. The finite masks hold for every nonzero units digit when h=1,2,3,4 (the positive shift residues are j times the units digit for 1<=j<m). Thus (m-1)P=(h+1)Q<=2b. For b>=5Q take P=10Q, D=1, m=2; again (m-1)P<=2b. In both regimes b<=M<=20b. If s(a) differs from s(b), n=1 suffices; otherwise b-a>=9.
+
+If a<b/2, let t=ceil(M/b). Then tb>=M and ta<M since t<M/b+1 and b<=M. Hence some witness occurs by (m-1)P+t<=2b+20. If a>=b/2, let t0=ceil(a/(b-a)) and T=t0+ceil(M/a). Matched ranks for every t<=T imply the common rank cannot increase on [t0,T]: for t>=t0, (t+1)a<=tb. Yet (T-t0)a>=M forces at least one increase. Consequently a witness exists by (m-1)P+T <= 2b+b/9+42. Only the finite mask test, the rank implication and the separate strict 3b theorem have been checked in Lean; this last optimization is on paper.
