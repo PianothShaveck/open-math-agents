@@ -1,0 +1,6 @@
+bound 1000000000000000000000000000000000000000000 forced through 127 largest allowable prime 311 modulus 4014476939333036189094441199026045136645885247730
+stored residues 3188646 and 1594323
+finished CRT candidates 102575985 smooth first 372 smooth pair 0 smooth triple 0
+real 126.21
+user 126.03
+sys 0.16

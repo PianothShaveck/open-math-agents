@@ -1,0 +1,72 @@
+Lean LegendreThreeSquares
+Lean Even
+'A271775.good_even_of_three_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.good_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA1107R2H1Legendre.legendre_three_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean OddTriangles
+'A271775.good_odd_of_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.good_odd_of_strict_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean Rotation
+'A271775.rotation_margin' depends on axioms: [propext, Quot.sound]
+'A271775.scaling_margin' depends on axioms: [propext, Quot.sound]
+'A271775.scaled_residual_mod_eight' depends on axioms: [propext, Quot.sound]
+'A271775.balanced_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.goodWithGap_of_scaled_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.goodWithGap_odd_multiple_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.good_odd_multiple_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.residue_quotient' depends on axioms: [propext, Quot.sound]
+'A271775.goodWithGap_odd_mod5_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.good_odd_mod5_three_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean Bridge
+'A271775.good_odd_of_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean Uniqueness
+'OrderedFourSquares.infinite_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedFourSquares.all_three_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean Geometry
+Lean Masks
+Lean RotData
+Lean RotCross
+Lean RotMod3
+Lean RotMod7
+Lean RotMod11
+Lean RotCones
+Lean SphereResult
+'A271775.Geometry.select231' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.Geometry.select9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean GeometryTransfer
+Lean GeometryComplete
+'A271775.modularGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.scaledGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean MultiplicityGeometry
+'A271775.Multiplicity.oddGap231' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.Multiplicity.oddGap81' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.Multiplicity.evenGapSevenOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.Multiplicity.evenGapSevenDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean MultiplicityResidues
+'A271775.Multiplicity.odd_two_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.Multiplicity.even_odd_two_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.Multiplicity.even_double_two_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean MultiplicityRanges
+'A271775.Multiplicity.odd_small_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.Multiplicity.finite_complement_totals' depends on axioms: [propext, Quot.sound]
+Lean MultiplicityReduction
+'A271775.Multiplicity.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean MultiplicityCones
+Lean MultiplicityConeData
+Lean MultiplicityRotationProof
+'A271775.Geometry.Multiplicity.scaleNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.Geometry.Multiplicity.rotateSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean MultiplicitySeedCounts
+'A271775.Multiplicity.count_six_thirty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean MultiplicityEvenCheck
+Lean MultiplicityTwiceWitnesses
+'A271775.Multiplicity.twice_finite_nonseeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean MultiplicityEightWitnesses
+'A271775.Multiplicity.eight_finite_nonseeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean MultiplicityWritten
+'A271775.Multiplicity.written_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean MultiplicityFinal
+'A271775.Multiplicity.listed_have_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.Multiplicity.classify_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.Multiplicity.classify_written' depends on axioms: [propext, Classical.choice, Quot.sound]
+Successful complete Lean replay in 808.88 seconds

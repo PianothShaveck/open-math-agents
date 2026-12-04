@@ -171,15 +171,13 @@ with count one in the table. The calculation encounters no positive
 index with count zero. At $n=0$ there is one tuple, with all coordinates
 zero. This proves both the positivity and uniqueness assertions.
 
-Run `bash replay.sh` with Python 3 and a C++20 compiler, or from the
-workspace root on Windows run
-`wsl bash dec03-a271775-classification/replay.sh`. The log reports all
+Set A271775_BUILD to an absolute output directory and run `bash replay-classification.sh` with Python 3 and a C++20 compiler. The log reports all
 unique tuples and the finite totals. The proof is computer-assisted.
 
 ## Lean replay
 
 `A271775.Multiplicity.classify_written` in
-[MultiplicityFinal.lean](MultiplicityFinal.lean) is the corresponding
+[MultiplicityFinal.lean](src/MultiplicityFinal.lean) is the corresponding
 theorem about the cardinality of the four-tuple type. It takes one
 parameter, `FiniteOddCoreNonseeds`. This asks for two representations
 at 166,632,345 non-seed cases in the finite complements of the $e=0$
@@ -188,28 +186,14 @@ and $e=2$ rows. The C++ replay checks those two fields.
 Lean verifies the two-gap tables, the transfer to all members of each
 progression, the three norm and margin bounds, the exact counts at each
 unique seed, and the reduction across powers of $2$. The arithmetic
-theorems in [MultiplicityRanges.lean](MultiplicityRanges.lean) identify
+theorems in [MultiplicityRanges.lean](src/MultiplicityRanges.lean) identify
 the finite complement with the residue progressions and verify all four
 totals. The checked witness tables cover 4,000 cores in the $e=1$
 row and 8,242 in the $e=3$ row. The three $e=4$ cases are verified
 directly in Lean.
 [Lean replay log](lean-replay.log)
 
-To replay on Windows, run from the workspace
-
-```powershell
-& ./dec03-a271775-classification/replay_lean.ps1
-```
-
-The script uses Lean 4.33.1 and the Mathlib and bridge objects already
-prepared for the positivity proof. Their paths can be set with
-`A271775_LEAN_EXE`, `A271775_PINNED_LEAN_PATH`, and
-`A271775_NATIVE_BRIDGE`. If the bridge objects are unavailable, the
-script compiles them from the sources. Set `A271775_REBUILD_BRIDGE=1`
-to force that step.
-On Linux, `bash replay_lean.sh` uses the compiled Linux bridge and
-loads Mathlib through `lake env`. Set `A271775_BRIDGE_BUILD` and
-`FORMAL_CONJECTURES` to override the default paths.
+The complete Lean proof discharges the finite assumption and is available in [Complete.lean](src/Complete.lean). Follow the [archive replay instructions](README.md) to check it and the program classification.
 
 The optional generators `generate_lean_cones.py` and
 `generate_even_rows.py` regenerate the data files. Lean checks the
@@ -220,4 +204,4 @@ For denominator 7 it checks divisibility over all residue triples
 modulo 7.
 
 Zhi-Wei Sun posed the original conjecture. The $231$ construction
-replays the rational-rotation cover from [the positivity proof](../dec03-a271775-odd/all-odd.txt).
+replays the rational-rotation cover from [the positivity proof](odd-existence.txt).

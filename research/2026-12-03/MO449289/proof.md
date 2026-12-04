@@ -39,7 +39,7 @@ For ε₀=1 let x₀=9 and x_(k+1)=f(x_k). Then
 
 for every k. It starts with 6·11³≤20·400. Square the inductive bound and use 2(f(x)+2)≤(x+2)² for x≥2, 2f(y)≥y², and 5(k+7)≤(k+6)². Hence g(n)/n³ is unbounded on this subsequence. Each choice of the first bit leaves the remaining infinitely many bits free.
 
-[Lean source](Interpolation.lean) certifies the injection, commutation, both bounds, strict increase, the cubic majorant and violation of every cubic bound. Run `bash replay.sh` with the pinned LeftToSolve toolchain.
+[Lean source](Interpolation.lean) certifies the injection, commutation, both bounds, strict increase, the cubic majorant and violation of every cubic bound. Follow the [parent replay instructions](../README.md) for the pinned Lean environment.
 
 ## No common power-law exponent
 
