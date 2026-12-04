@@ -23,6 +23,12 @@ std::ostream& operator<<(std::ostream& out, Integer value) {
 class Search {
     static constexpr int max_order = 15;
     int n;
+    int first_distance;
+    int last_distance;
+    int first_second_distance;
+    int last_second_distance;
+    int first_third_distance;
+    int last_third_distance;
     uint32_t full;
     std::vector<Integer> front;
     std::vector<Integer> back;
@@ -113,6 +119,9 @@ class Search {
             return;
         }
         for (int d : free) {
+            if (rank == n-1 && (d < first_distance || d > last_distance)) continue;
+            if (rank == n-2 && (d < first_second_distance || d > last_second_distance)) continue;
+            if (rank == n-3 && (d < first_third_distance || d > last_third_distance)) continue;
             fixed[d] = true;
             band[d] = primes[rank];
             search(rank-1);
@@ -124,8 +133,10 @@ class Search {
     }
 
 public:
-    explicit Search(int n)
-        : n(n), full((uint32_t(1) << n)-1), front(full+1), back(full+1), sizes(full+1) {
+    Search(int n, int lo, int hi, int lo2, int hi2, int lo3, int hi3)
+        : n(n), first_distance(lo), last_distance(hi),
+          first_second_distance(lo2), last_second_distance(hi2),
+          first_third_distance(lo3), last_third_distance(hi3), full((uint32_t(1) << n)-1), front(full+1), back(full+1), sizes(full+1) {
         if (n < 2 || n > max_order) throw std::invalid_argument("supported orders 2 through 15");
         for (uint32_t m = 0; m <= full; ++m) sizes[m] = std::popcount(m);
     }
@@ -139,14 +150,23 @@ public:
         band[0] = 1;
         std::cout << "order " << n << " increasing permanent " << incumbent << '\n' << std::flush;
         search(n-1);
-        std::cout << "verified " << n << " nodes " << nodes << " pruned " << pruned
+        std::cout << "verified " << n << " largest-value distances [" << first_distance << "," << last_distance << "] second [" << first_second_distance << "," << last_second_distance << "] third [" << first_third_distance << "," << last_third_distance << "] nodes " << nodes << " pruned " << pruned
                   << " leaves " << leaves << " minimizers " << minimizers << '\n';
     }
 };
 
 int main(int argc, char **argv) {
-    if (argc != 2) throw std::invalid_argument("provide the matrix order");
+    if (argc != 2 && argc != 4 && argc != 6 && argc != 8) throw std::invalid_argument("provide the matrix order and up to three distance intervals");
     const int n = std::stoi(argv[1]);
     if (n < 2 || n > 15) throw std::invalid_argument("supported orders 2 through 15");
-    Search(n).run();
+    const int lo = argc >= 4 ? std::stoi(argv[2]) : 1;
+    const int hi = argc >= 4 ? std::stoi(argv[3]) : n-1;
+    if (lo < 1 || hi > n-1 || lo > hi) throw std::invalid_argument("invalid distance interval");
+    const int lo2 = argc >= 6 ? std::stoi(argv[4]) : 1;
+    const int hi2 = argc >= 6 ? std::stoi(argv[5]) : n-1;
+    if (lo2 < 1 || hi2 > n-1 || lo2 > hi2) throw std::invalid_argument("invalid second distance interval");
+    const int lo3 = argc == 8 ? std::stoi(argv[6]) : 1;
+    const int hi3 = argc == 8 ? std::stoi(argv[7]) : n-1;
+    if (lo3 < 1 || hi3 > n-1 || lo3 > hi3) throw std::invalid_argument("invalid third distance interval");
+    Search(n,lo,hi,lo2,hi2,lo3,hi3).run();
 }

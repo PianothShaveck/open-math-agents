@@ -1,6 +1,6 @@
 # Cubic coefficients in the symmetric Toeplitz permanent
 
-The [complete cubic comparison](CompleteCubic.md) combines the argument below with a finite exact check and covers every cumulative cubic coefficient in all orders.
+The [complete cubic comparison](CompleteCubic.md) combines the argument below with a finite exact check and covers every cumulative cubic coefficient in all orders. A [separate bound](DenseCoefficients.md) covers some coefficients in every higher degree.
 
 Let the diagonal be 1. Put the off-diagonal weights in increasing order `w_r = 1 + x_1 + ⋯ + x_r` for `1 ≤ r < n`, and permute the ranks over the distance bands. The permanent is a polynomial in the gaps `x_r` with nonnegative integer coefficients.
 
@@ -86,3 +86,13 @@ The cubic log covers 15,972,236 comparisons. The completed prime permanent searc
 To replay the prime calculation, compile `ToeplitzExact.cpp` with C++20 and run it with argument 14. At a partial assignment, fill the free bands with 2 to obtain a base matrix B. For each free band d the gradient sums the permanents of its cell minors. Expanding the permanent shows it is bounded below by the base permanent plus the dot product of the gradient and the remaining weight increments. All omitted terms have nonnegative coefficients. For a lower bound independent of the completion, the code pairs the ascending gradients with the descending increments. Forward and backward subset recurrences compute all the gradients without separately solving a permanent for each minor. The largest coefficient arithmetic fits unsigned 128 bits for the supported orders. The search compares against the increasing order and stops if it finds an ordering with a smaller value.
 
 `ToeplitzCubicBand.cpp` independently tests the band-weight monotonicity on all pairs of nested boards through order 12 and a deterministic sample through order 25, conditional on equal memberships.
+
+The order-15 prime permanent minimum is 4,334,493,536,305,030,883,929,928,032. The two logs cover all 2,184 ordered choices of distinct bands for the three largest weights. The replay script checks the disjoint coverage of those prefixes.
+
+```bash
+g++ -std=c++20 -O3 ToeplitzExact.cpp -o toeplitz-exact
+./toeplitz-exact 15
+python3 verify-order15-coverage.py exact-order15-prefix.log exact-order15-parts.log
+```
+
+The unpartitioned executable checks the entire order. To replay a particular partition, append the inclusive distance intervals for the largest, second-largest and third-largest weight to argument 15. Omitted intervals allow all distances. The order-15 logs use shorter prefixes for branches that completed before the computation was subdivided.
