@@ -38,7 +38,7 @@ theorem jump (z u v d : ℕ) (uv : u≤v) (len : v≤u+d)
       omega
     simp [yes,next]
 
-private theorem shift (k x j t : ℕ) :
+theorem shiftProfile (k x j t : ℕ) :
     profile (j*x) (t*x/10^k) =
       (digitSum ((j*10^k+t)*x) : ℤ) - digitSum (t*x) := by
   let p := 10^k
@@ -77,7 +77,7 @@ theorem separator (a b k j da db : ℕ) (ab : a<b) (jk : 0<j) (pk : 1<10^k)
     have hn : j*p+t≤(j+1)*p := by nlinarith
     have hm : t≤(j+1)*p := by nlinarith
     change profile (j*a) (t*a/10^k)=profile (j*b) (t*b/10^k)
-    rw [shift,shift]
+    rw [shiftProfile,shiftProfile]
     change (digitSum ((j*p+t)*a):ℤ)-digitSum (t*a)=(digitSum ((j*p+t)*b):ℤ)-digitSum (t*b)
     rw [eq _ hn,eq _ hm]
   have track (t : ℕ) (ht : t≤p) : (col a t)/10=(col b t)/10 := by

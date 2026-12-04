@@ -1,0 +1,4 @@
+'DecimalForward.one_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalForward.four_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalForward.strict_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalForward.shared_25' depends on axioms: [propext, Classical.choice, Quot.sound]
