@@ -1,0 +1,21 @@
+# Cumulative effect of the two orderings in A271775
+
+Write a(n) for the count from the written OEIS definition, b(n) for the count from its Mathematica program. For every fixed modulus q and residue r with a representation, both counts grow in aggregate as X^(7/4), and the ratio of their cumulative sums tends to the **same constant strictly between 1 and 2** for every such progression. The contribution from swapping the last two entries has positive limiting size. In particular, changing the order in the definition changes the main term of the average count.
+
+## Proof
+
+Use nonnegative integer coordinates (d,y,z,w), with x=y+d², and write
+N(d,y,z,w)=(y+d²)²+y²+z²+w². Let D be the real domain N≤1, z≤y, z≤w inside the positive orthant including its boundary. Let E be its subset z<w≤y, 4w²≤N. Each tuple of norm n counted by a(n) is counted once by the program, since z is a smallest coordinate. Sorting the last two entries of an extra program tuple identifies it bijectively with a tuple counted by a(n) satisfying the inequalities for E. Indeed the program permits the larger entry as its loop index if and only if it is ≤y and its square is ≤n/4. The other loop bounds follow from the norm and x≥y. The strict inequality z<w prevents counting a fixed point of the swap twice.
+
+Put A=vol(D), B=vol(E) in the four coordinates above. We have 0<B<A. The point (0.3,0.4,0.1,0.2) satisfies the defining inequalities for E strictly. A neighborhood of (0.25,0.15,0.1,0.4) lies strictly inside D with w>y and is therefore disjoint from E. Both domains lie in the unit cube.
+
+At norm bound X the exact dilations of these domains have scale factors X^(1/4) in d and sqrt(X) in each of y,z,w. In the scaled unit cube count grid points divided by the product X^(7/4) of these factors. Holding any three coordinates fixed, the remaining section of either domain is a union of a bounded number of intervals and isolated points: it is cut out by a fixed list of polynomial inequalities of degree at most four. Each one-dimensional lattice sum multiplied by its mesh differs from the corresponding integral by O(mesh), uniformly in the fixed values and the grid offset. Replacing the four coordinate measures successively by Lebesgue measure proves an O(X^(-1/4)) error for the normalized count (all the other measures have bounded mass on [0,1]). Thus the sum of a(n) for 0≤n≤X is A X^(7/4)+O(X^(3/2)), and the sum of b(n)-a(n) is B X^(7/4)+O(X^(3/2)).
+
+For a fixed q, retain the residue quadruples modulo q with N congruent to r. Write h(q,r) for their number. Each quadruple has the same two leading volumes and meshes enlarged by q. For each of the two sums restricted to n congruent to r, multiply the leading term by h(q,r)/q^4; the error is O_q(X^(3/2)). Whenever h(q,r)>0 the limiting ratio of the two cumulative counts, program to definition, is therefore 1+B/A. The existing all-n representation theorem gives h(q,r)>0 for every residue, since one can choose n=r in the range 0≤r<q. This last assertion needs only existence, not the classification of unique terms.
+
+The argument is an analytical proof. The independent enumeration of the published 10,001 terms and its exact counts are in [bfile_check.log](bfile_check.log). The bijection itself is developed separately in [the program comparison](../dec03-a271775-classification/program-count.md).
+## Size of the discrepancy
+
+For the integrals, substitute d=t sqrt(y), z=ay, w=by. Integrating out y gives density (2/7)[(1+t²)²+1+a²+b²]^(-7/4) in (t,a,b). Both integrals have t≥0 and 0≤a≤1. For D integrate over b≥a; for E the upper bound is min(1,sqrt(((1+t²)²+1+a²)/3)). Numerical quadrature gives A≈0.0595164831035, B≈0.0192844266836 and 1+B/A≈1.32401825. These decimals are numerical approximations; the volume formula and limiting ratio follow from the proof. [Quadrature](ordering-volume.py) and [convergence by quadrature order](ordering-volume.log).
+
+An independent integer count through X=10,000,000 gives 107,693,952,989 written representations and 34,821,616,686 additional program representations. The cumulative ratio is 1.323338644 there. [Integer counting code](ordering-volume.cpp) and [results at four bounds](ordering-volume-count.log).

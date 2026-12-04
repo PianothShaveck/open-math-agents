@@ -1,0 +1,3 @@
+'A271775.Multiplicity.finite_odd_core_nonseeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.Multiplicity.classify_written_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.Multiplicity.classify_program_complete' depends on axioms: [propext, Classical.choice, Quot.sound]

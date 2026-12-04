@@ -1,0 +1,3 @@
+'ZigzagPrimeIndex.one_valuation_to_spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZigzagPrimeIndex.mersenne_valuation_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZigzagPrimeIndex.factorial_margin' depends on axioms: [propext, Classical.choice, Quot.sound]

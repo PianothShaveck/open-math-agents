@@ -1,0 +1,38 @@
+Tight coverage complete as of 2026-12-03T23:36:50+00:00
+PASS DenseCertificate102 1.33 sec 1487032 KiB
+PASS DenseCertificate104 1.33 sec 1486656 KiB
+PASS DenseCertificate103 1.33 sec 1490516 KiB
+PASS DenseCertificate105 1.43 sec 1511900 KiB
+PASS DenseCertificate109 1.20 sec 1519192 KiB
+PASS DenseCertificate106 1.30 sec 1481468 KiB
+PASS DenseCertificate107 1.30 sec 1482644 KiB
+PASS DenseCertificate108 1.43 sec 1500036 KiB
+PASS DenseCertificate110 1.29 sec 1474756 KiB
+PASS DenseCertificate111 1.29 sec 1483936 KiB
+PASS DenseCertificate118 1.29 sec 1480636 KiB
+PASS DenseCertificate119 1.28 sec 1541120 KiB
+PASS DenseCertificate121 1.25 sec 1478208 KiB
+PASS DenseCertificate120 1.25 sec 1477304 KiB
+PASS DenseCertificate122 1.25 sec 1484560 KiB
+PASS DenseCertificate123 1.21 sec 1541268 KiB
+PASS DenseCertificate128 1.27 sec 1487336 KiB
+PASS DenseCertificate125 1.27 sec 1487144 KiB
+PASS DenseCertificate124 1.27 sec 1488708 KiB
+PASS DenseCertificate129 1.29 sec 1510320 KiB
+PASS DenseCertificate130 1.27 sec 1500824 KiB
+PASS DenseCertificate134 1.18 sec 1499916 KiB
+PASS DenseCertificate131 1.27 sec 1485044 KiB
+PASS DenseCertificate133 1.29 sec 1484820 KiB
+PASS DenseCertificate141 1.27 sec 1494976 KiB
+PASS DenseCertificate139 1.28 sec 1494768 KiB
+PASS DenseCertificate135 1.28 sec 1483484 KiB
+PASS DenseCertificate138 1.31 sec 1488344 KiB
+PASS DenseCertificate142 1.23 sec 1469808 KiB
+PASS DenseCertificate143 1.24 sec 1468916 KiB
+Lean AllRowsAlternative
+13.60 sec 1579676 KiB
+Lean Complete
+'A271775.Multiplicity.finite_odd_core_nonseeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271775.Multiplicity.classify_written_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+21.19 sec 6777188 KiB
+Completed 2026-12-03T23:37:35+00:00

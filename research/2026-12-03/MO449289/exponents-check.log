@@ -1,0 +1,5 @@
+'CommutingInterpolation.Exponents.envelope_excludes_power_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CommutingInterpolation.Exponents.no_limiting_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommutingInterpolation.Exponents.separated' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,34 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+PrimeBound
+'CyclotomicSupport.prime_le_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+3.42 seconds, 3458300 KiB peak RSS
+
+Radical
+2.91 seconds, 3449276 KiB peak RSS
+
+IntegerRows
+6.23 seconds, 1750732 KiB peak RSS
+
+PackedProof
+2.30 seconds, 2629944 KiB peak RSS
+
+IntegerProof
+3.80 seconds, 3886292 KiB peak RSS
+
+RowsIndices
+'CyclotomicIntegerCertificate.indices_agree' does not depend on any axioms
+'CyclotomicIntegerCertificate.rows_size' does not depend on any axioms
+1.29 seconds, 1575836 KiB peak RSS
+
+RowsChecks
+'CyclotomicIntegerCertificate.integer_rows_certificate' depends on axioms: [propext]
+37.87 seconds, 2814276 KiB peak RSS
+
+NoTwentyOne
+'CyclotomicIntegerCertificate.cyclotomic_support_ne_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+3.82 seconds, 3872620 KiB peak RSS
+
+FiniteCertificate
+'CyclotomicSupportCertificate.finite_certificate' depends on axioms: [propext, Quot.sound]
+3.22 seconds, 1982000 KiB peak RSS

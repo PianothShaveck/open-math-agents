@@ -1,0 +1,2 @@
+p <= 997; irregular pairs = 81; special pairs = 0
+[p, l, B_(1,chi)/p mod p] for p<=100: [[37, 32, 23], [59, 44, 20], [67, 58, 34]]

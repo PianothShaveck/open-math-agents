@@ -1,0 +1,6 @@
+'CommutingInterpolation.exceeds_every_cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommutingInterpolation.cubic_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommutingInterpolation.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommutingInterpolation.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommutingInterpolation.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommutingInterpolation.g_injective' depends on axioms: [propext, Classical.choice, Quot.sound]

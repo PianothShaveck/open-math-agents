@@ -1,0 +1,4 @@
+URL https://oeis.org/A271775/b271775.txt SHA256 1deab9c76ff62eb990be910642585b5e3383bcb4b370dfa8b2ece2dcba0b5ed7
+range (0, 10000) written differences 9886 program differences 0
+first differences (n, written, b-file): [(6, 2, 3), (9, 3, 4), (14, 2, 3), (17, 4, 5), (18, 4, 5), (19, 2, 3), (22, 3, 4), (23, 2, 3), (26, 5, 6), (27, 4, 5), (29, 2, 3), (30, 4, 5)]
+written unique but published nonunique: [46, 248, 376, 736, 3968, 6016]
