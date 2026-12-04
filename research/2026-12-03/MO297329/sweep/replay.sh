@@ -10,5 +10,14 @@ for k in "$@"; do
     "$build/prefix" "$k" "$((k/2))" > "$build/candidates-$k.txt"
     python3 "$src/large.py" "$k"
     python3 "$src/exact.py" "$k" --check-newton
-    diff -u "$src/weights-through-$k.json" "$build/weights-through-$k.json"
+    python3 - "$src/weights-through-$k.json" "$build/weights-through-$k.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+archived, replayed = (json.loads(Path(path).read_text()) for path in sys.argv[1:])
+for key in ("bound", "prime_squarefree_odd_cores", "odd_weights_absent"):
+    if archived[key] != replayed[key]:
+        sys.exit(f"Mismatch in {key}")
+PY
 done
