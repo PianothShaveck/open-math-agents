@@ -1,0 +1,3 @@
+'DecimalForward.shared_125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalForward.separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalForward.ten_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
